@@ -334,7 +334,7 @@
     <div class="article-meta">
         <span class="article-tag">Knowledge Repository</span>
         <span>December 2026</span>
-        <span>7 min read</span>
+        <span>3 min read</span>
     </div>
     <h1 style="font-family: 'Libre Baskerville', serif; font-size: clamp(28px, 4vw, 42px); font-weight: 700; line-height: 1.2; letter-spacing: -0.5px; margin-bottom: 8px;">How to Turn Ten Years of Reports, Emails and Teams Threads Into a Searchable Knowledge Repository Your Analysts Will Actually Use</h1>
     <p class="byline">By Sumant Jain, founder of Auralys AI, December 2026</p>
@@ -344,63 +344,50 @@
             <figcaption style="font-size: 14px; color: var(--text-mid, #6F6455); margin-top: 8px;">One searchable knowledge repository, connected to reports, emails and Teams threads where they already live. Original graphic for this article. No client data is shown.</figcaption>
         </figure>
 
-        <p>Every established firm I speak to has the same quiet problem. The knowledge exists. It is sitting in ten years of reports, models, proposals, emails and Teams threads. But when an analyst needs it, they cannot find it, so they recreate it.</p>
-        <p>I have watched this happen in professional services firms, consultancies and research teams. A new assignment starts. Someone asks, "Have we done something like this before?" Three people search three different folders. Someone remembers a report from two years ago but not where it lives. The context that mattered, why a number was chosen, what the client pushed back on, sits in an email thread nobody can locate. So the team starts from a blank page, and the firm's most valuable asset, what its people know, stays locked in folders and in individuals' heads.</p>
-        <p>A knowledge repository is how you unlock it. Done properly, an analyst asks a question in plain language and gets an answer drawn from your own documents, with links to the sources, showing each person only what they are already allowed to see. This article explains how to build one that analysts will actually use, and the mistakes that make most attempts fail.</p>
+        <p>Every established firm has the same quiet problem. The knowledge exists, in ten years of reports, models, proposals, emails and Teams threads. But when an analyst needs it, they cannot find it, so they recreate it.</p>
+        <p>A new assignment starts. Someone asks, "Have we done something like this before?" Three people search three folders. The reasoning that mattered sits in an email thread nobody can locate. So the team starts from a blank page.</p>
+        <p>A knowledge repository fixes this. An analyst asks a question in plain language and gets an answer from your own documents, with cited sources, showing each person only what they are allowed to see.</p>
 
-        <h3>Why folder search and keyword search are not enough</h3>
-        <p>Most firms already have search. OneDrive has search. SharePoint has search. Outlook has search. So why does nobody find anything?</p>
-        <p>Because keyword search finds files, not answers. It returns forty documents that contain your words, in no useful order, including drafts, duplicates and versions from three years ago. It cannot tell you which one is the final, approved version. It cannot read across a report, the email thread that discussed it and the Teams conversation that changed the conclusion. And it cannot answer the question you actually asked, which is usually not "where is the file" but "what did we conclude last time, and why?"</p>
-        <p>There is a second problem. The most useful knowledge is rarely in the final report alone. It is in the reasoning around it: the assumptions that were debated, the data source that was rejected, the client feedback that changed the recommendation. That reasoning lives in email and chat. Any repository that only indexes final documents misses half the value.</p>
+        <h3>Why keyword search is not enough</h3>
+        <p>OneDrive, SharePoint and Outlook all have search. Nobody finds anything, because keyword search finds files, not answers. It returns forty documents containing your words, drafts and duplicates included, and cannot say which is the final version. It also cannot answer the real question: "What did we conclude last time, and why?"</p>
+        <p>That reasoning rarely sits in the final report. It sits in the email debate and the Teams thread. A repository that only indexes final documents misses half the value.</p>
 
-        <h3>What a knowledge repository actually is</h3>
-        <p>A knowledge repository is not a chatbot with your files dumped into it. That approach works in a demo and fails in a firm, usually within weeks, because it ignores permissions, versions and trust.</p>
-        <p>A proper repository has five parts.</p>
+        <h3>The five parts that matter</h3>
+        <p>A knowledge repository is not a chatbot with your files dumped into it. That works in a demo and fails in a firm. A proper one has five parts:</p>
 
         <figure style="margin: 0 0 24px 0;">
             <img src="assets/five-parts-knowledge-repository-permission-aware-retrieval.svg" alt="The five parts of a knowledge repository: sources, index, permission-aware retrieval, cited answers and feedback loop" width="1601" height="901" style="width: 100%; height: auto; border-radius: 12px; display: block;" loading="lazy">
             <figcaption style="font-size: 14px; color: var(--text-mid, #6F6455); margin-top: 8px;">The five parts of a knowledge repository. Least privilege is not a feature, it is the foundation. Original graphic for this article.</figcaption>
         </figure>
 
-        <p>First, the sources. Your reports, models, proposals, emails and Teams threads, connected where they already live. Nothing needs to move house. The repository reads from OneDrive, Outlook and Teams with the permissions already attached to each item.</p>
-        <p>Second, the index. Documents are broken into meaningful sections and indexed so the system can find the passage that answers a question, not just the file that contains a keyword. Dates, authors, clients and document types are kept as context, so a 2024 final report outranks a 2021 draft.</p>
-        <p>Third, permission-aware retrieval. This is the part most vendors skip and the part that decides whether your firm can use the system at all. When an analyst asks a question, the system checks what that person is allowed to see, at query time, and only searches within that boundary. A junior analyst never sees a partner-only file, not because the answer was filtered afterwards, but because the search itself respected the permission. Least privilege is not a feature here. It is the foundation.</p>
-        <p>Fourth, answers with citations. Every answer cites its sources, with links back to the exact document and passage. The analyst can verify in moments instead of trusting blindly. In professional work, an answer without a source is an opinion. An answer with sources is evidence.</p>
-        <p>Fifth, the feedback loop. When analysts mark an answer as useful or wrong, and when new reports are approved, the repository improves. Knowledge stops walking out of the door when people leave, because what they produced stays findable.</p>
+        <ol>
+            <li><strong>Sources connected where they live.</strong> Reports, models, proposals, emails and Teams threads, read with the permissions already attached to each item.</li>
+            <li><strong>An index that finds passages, not files.</strong> Sections indexed with dates, authors and document types, so a final report outranks an old draft.</li>
+            <li><strong>Permission-aware retrieval.</strong> At query time, the system checks what the person may see and searches only within that boundary. Least privilege is the foundation, not a feature.</li>
+            <li><strong>Answers with citations.</strong> Every answer links to the exact document and passage. Without a source, an answer is an opinion. With sources, it is evidence.</li>
+            <li><strong>A feedback loop.</strong> Analysts mark answers useful or wrong, new reports get added, and knowledge stops walking out of the door when people leave.</li>
+        </ol>
 
-        <h3>Where the data lives matters as much as the search</h3>
-        <p>None of this works if your documents have to leave your control to be searched. Client reports, financial models and internal emails are exactly the material that should never be pasted into a public AI tool.</p>
-        <p>The practical route is to build the repository inside your own cloud tenant, for example your own Azure environment, with your single sign-on, your private networking, your encryption and your audit log. The AI runs inside that boundary. Your data resides there, it is never used to train someone else's model, and usage can be monitored and metered, so you can see what the system costs and what it returns.</p>
-        <p>This is also what makes the repository acceptable to partners, compliance teams and clients. The question "where does our data go?" has a short answer: nowhere. It stays in your tenant, under your rules.</p>
+        <h3>Where the data lives</h3>
+        <p>Client reports and internal emails should never be pasted into a public AI tool. Build the repository inside your own cloud tenant, for example your own Azure environment: your single sign-on, private networking, encryption and audit log. The AI runs inside that boundary, your data never trains someone else's model, and usage is metered so cost and return are visible.</p>
+        <p>When partners or clients ask where the data goes, the answer is short: nowhere.</p>
 
-        <h3>How to start without boiling the ocean</h3>
-        <p>The firms that succeed start narrow. The firms that fail try to index everything on day one.</p>
-        <p>Start with one team and one document set that people search for every week. Past reports for one practice area, for example, or proposals from the last few years. Agree a set of real questions your analysts actually ask, the ones they currently answer by walking over to a colleague's desk. Build the repository against those questions, and judge it on whether the answers are right, cited and permission-safe. That is your acceptance standard, agreed before you start, not after.</p>
-        <p>Then expand source by source: reports first, then email, then Teams. Each expansion is incremental because the platform, the security model and the permissions stay the same. One platform, one security model, multiple uses.</p>
-        <p>Two practical points from experience. First, clean as you go: duplicates, drafts and dead versions should be marked or excluded, because a repository is only as trustworthy as its worst document. Second, name an owner. A repository without an owner decays. With one, it compounds.</p>
+        <h3>Start narrow</h3>
+        <p>Start with one team and one document set people search for every week. Agree the real questions analysts ask, the ones they currently answer by walking to a colleague's desk. Judge the system on whether answers are right, cited and permission-safe.</p>
+        <p>Then expand source by source: reports, then email, then Teams. One platform, one security model, multiple uses. And name an owner. Without one, a repository decays. With one, it compounds.</p>
 
-        <h3>The mistakes that kill adoption</h3>
-        <p>Analysts abandon systems quickly, and usually for good reasons. These are the failure patterns I see most.</p>
-        <p>No citations. If the system cannot show its sources, analysts will not trust it for client work, and they are right not to.</p>
-        <p>Permissions handled as an afterthought. One incident where someone sees a file they should not see, and the whole programme loses the room. Permission checks belong in the retrieval itself.</p>
+        <h3>What kills adoption</h3>
+        <p>No citations, so analysts cannot trust answers for client work. Permissions as an afterthought, until one incident loses the room. Indexing ten years of everything at once, drafts included, producing confident, wrong answers. Treating it as an IT project instead of a workflow change. Handing judgment to the machine, when judgment belongs with your analysts and partners.</p>
 
         <figure style="margin: 0 0 24px 0;">
             <img src="assets/permission-aware-ai-search-query-time-permission-check.svg" alt="Permission-aware retrieval: analyst asks a question, query-time permission check, bounded search, cited answer" width="1601" height="901" style="width: 100%; height: auto; border-radius: 12px; display: block;" loading="lazy">
             <figcaption style="font-size: 14px; color: var(--text-mid, #6F6455); margin-top: 8px;">Permission-aware retrieval: the search itself respects the permission, not a filter afterwards. Original graphic for this article.</figcaption>
         </figure>
 
-        <p>Indexing everything at once. Ten years of everything includes ten years of drafts, duplicates and outdated conclusions. Volume without curation produces confident, wrong answers.</p>
-        <p>Treating it as an IT project. A knowledge repository changes how analysts work. If partners do not use it and analysts are not trained on it, the technology does not matter. Adoption is a workflow decision, not a software installation.</p>
-        <p>Judgment handed to the machine. The repository retrieves, summarises and drafts. Judgment remains with your analysts and partners. The moment a system starts deciding instead of informing, professionals stop trusting it, and again, they are right.</p>
-
-        <h3>What good looks like</h3>
-        <p>Picture the same assignment starting six months later. The analyst opens the workspace and asks, in plain language, what the firm concluded on comparable work, which data sources were used, and what the client pushed back on. The answer comes back with citations to the final report, the email thread and the model. She verifies the two passages that matter, in minutes, and starts her analysis from the firm's best previous thinking instead of a blank page.</p>
-        <p>Multiply that by every assignment, every analyst, every week. That is the return: hours back, consistency up, and knowledge that stays when people leave.</p>
-
         <h3>The bottom line</h3>
-        <p>Your firm's knowledge is already paid for. It was bought with years of salaries, assignments and hard lessons. The only question is whether your analysts can reach it at the moment they need it.</p>
-        <p>A permission-aware knowledge repository, built inside your own environment, with cited sources and human judgment firmly in charge, is how you make that happen. Start with one team, one document set and a set of real questions. Prove it there. Then expand.</p>
-        <p>If you would like the one-page outline of how we approach this securely, get the Secure AI Programme outline here: <a href="secure-ai-programme-outline.html">https://auralys.ai/secure-ai-programme-outline.html</a></p>
+        <p>Your firm's knowledge is already paid for, bought with years of salaries, assignments and hard lessons. The only question is whether analysts can reach it when they need it.</p>
+        <p>Start with one team, one document set, a set of real questions. Prove it there. Then expand.</p>
+        <p>Get the one-page Secure AI Programme outline: <a href="secure-ai-programme-outline.html">https://auralys.ai/secure-ai-programme-outline.html</a></p>
         <p>Or <a data-wa href="https://calendar.app.google/H4xRz1CCSKCDZ4b36" target="_blank" rel="noopener">book a consultation</a> and we will map your first document set together.</p>
     </div>
 
