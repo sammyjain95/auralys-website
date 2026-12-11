@@ -48,7 +48,7 @@
        Update lastmod whenever a new article is published. -->
   <url>
     <loc>https://auralys.ai/insights.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -73,6 +73,15 @@
   <url>
     <loc>https://auralys.ai/insights-october-2026.html</loc>
     <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+
+  <!-- Knowledge repository article, December 2026 Insights, standalone page -->
+  <url>
+    <loc>https://auralys.ai/insights-knowledge-repository.html</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

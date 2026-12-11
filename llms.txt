@@ -1,6 +1,6 @@
 # Auralys AI — llms.txt
 # https://auralys.ai/llms.txt
-# Last updated: 2026-09-24
+# Last updated: 2026-12-11
 #
 # This file follows the llms.txt convention (proposed by Jeremy Howard, Answer.AI, 2024).
 # It gives AI language models a curated, noise-free summary of this site's content
@@ -52,6 +52,11 @@ markets served.
 Article archive with full-length essays on practical AI adoption, including
 AI reporting workflows, process-first AI implementation, and small-business
 AI adoption.
+
+> [Knowledge Repository article](https://auralys.ai/insights-knowledge-repository.html)
+How to turn ten years of reports, emails and Teams threads into a searchable,
+permission-aware knowledge repository analysts will actually use, built inside
+the firm's own cloud tenant with cited sources. December 2026.
 
 > [Contact](https://auralys.ai/contact.html)
 Book a consultation. Direct founder contact: sumant@auralys.ai,

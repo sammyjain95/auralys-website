@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#faf7f1"/>
+<rect x="18" y="18" width="1564" height="864" fill="none" stroke="#a98a4f" stroke-width="2.5"/>
+<text x="70" y="92" font-family="Noto Sans" font-size="46" font-weight="bold" fill="#16324f">The five parts of a knowledge repository</text>
+<text x="72" y="136" font-family="Noto Sans" font-size="25" fill="#4a5a68">Not a chatbot with your files dumped into it</text>
+<rect x="62" y="250" width="272" height="470" rx="18" fill="#ffffff" stroke="#4a5a68" stroke-width="2"/>
+<circle cx="198" cy="348" r="50" fill="#16324f"/>
+<g transform="translate(198,348)" stroke="#f0e6cf" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M 0 -28 L 30 -14 L 0 0 L -30 -14 Z"/><path d="M -30 2 L 0 16 L 30 2 M -30 18 L 0 32 L 30 18"/></g>
+<text x="198" y="472" text-anchor="middle" font-family="Noto Sans" font-size="27" font-weight="bold" fill="#1c2b3a">1. Sources</text>
+<text x="198" y="552" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">Reports, models,</text>
+<text x="198" y="583" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">proposals, emails</text>
+<text x="198" y="614" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">and Teams threads,</text>
+<text x="198" y="645" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">connected in place</text>
+<path d="M 340 485 L 358 485 M 342 476 L 358 485 L 342 494" fill="none" stroke="#16324f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="360" y="250" width="272" height="470" rx="18" fill="#ffffff" stroke="#4a5a68" stroke-width="2"/>
+<circle cx="496" cy="348" r="50" fill="#2f7d6d"/>
+<g transform="translate(496,348)" stroke="#f0e6cf" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="-6" cy="-6" r="19"/><path d="M 8 8 L 28 28"/></g>
+<text x="496" y="472" text-anchor="middle" font-family="Noto Sans" font-size="27" font-weight="bold" fill="#1c2b3a">2. Index</text>
+<text x="496" y="552" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">Meaningful sections,</text>
+<text x="496" y="583" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">so the passage that</text>
+<text x="496" y="614" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">answers is found,</text>
+<text x="496" y="645" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">not just the file</text>
+<path d="M 638 485 L 656 485 M 640 476 L 656 485 L 640 494" fill="none" stroke="#16324f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="658" y="250" width="272" height="470" rx="18" fill="#ffffff" stroke="#4a5a68" stroke-width="2"/>
+<circle cx="794" cy="348" r="50" fill="#16324f"/>
+<g transform="translate(794,348)" stroke="#f0e6cf" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="-20" y="-2" width="40" height="32" rx="5"/><path d="M -12 -2 L -12 -14 a 12 12 0 0 1 24 0 L 12 -2"/><circle cx="0" cy="14" r="4" fill="#f0e6cf"/></g>
+<text x="794" y="462" text-anchor="middle" font-family="Noto Sans" font-size="27" font-weight="bold" fill="#1c2b3a">3. Permission-</text>
+<text x="794" y="498" text-anchor="middle" font-family="Noto Sans" font-size="27" font-weight="bold" fill="#1c2b3a">aware retrieval</text>
+<text x="794" y="552" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">Query-time checks.</text>
+<text x="794" y="583" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">Search only within</text>
+<text x="794" y="614" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">what each person</text>
+<text x="794" y="645" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">is allowed to see</text>
+<path d="M 936 485 L 954 485 M 938 476 L 954 485 L 938 494" fill="none" stroke="#16324f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="956" y="250" width="272" height="470" rx="18" fill="#ffffff" stroke="#4a5a68" stroke-width="2"/>
+<circle cx="1092" cy="348" r="50" fill="#2f7d6d"/>
+<g transform="translate(1092,348)" stroke="#f0e6cf" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M -20 -30 L 9 -30 L 23 -16 L 23 30 L -20 30 Z"/><path d="M 9 -30 L 9 -16 L 23 -16"/><path d="M -10 -3 L 13 -3 M -10 9 L 13 9 M -10 21 L 3 21"/></g>
+<text x="1092" y="472" text-anchor="middle" font-family="Noto Sans" font-size="27" font-weight="bold" fill="#1c2b3a">4. Cited answers</text>
+<text x="1092" y="552" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">Every answer links</text>
+<text x="1092" y="583" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">to the exact</text>
+<text x="1092" y="614" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">document and</text>
+<text x="1092" y="645" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">passage</text>
+<path d="M 1234 485 L 1252 485 M 1236 476 L 1252 485 L 1236 494" fill="none" stroke="#16324f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1254" y="250" width="272" height="470" rx="18" fill="#ffffff" stroke="#4a5a68" stroke-width="2"/>
+<circle cx="1390" cy="348" r="50" fill="#16324f"/>
+<g transform="translate(1390,348)" stroke="#f0e6cf" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M 24 -8 a 26 26 0 1 0 4 16"/><path d="M 29 -24 L 25 -6 L 8 -12"/></g>
+<text x="1390" y="472" text-anchor="middle" font-family="Noto Sans" font-size="27" font-weight="bold" fill="#1c2b3a">5. Feedback loop</text>
+<text x="1390" y="552" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">Useful or wrong,</text>
+<text x="1390" y="583" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">marked by analysts.</text>
+<text x="1390" y="614" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">New reports keep</text>
+<text x="1390" y="645" text-anchor="middle" font-family="Noto Sans" font-size="22" fill="#4a5a68">it current</text>
+<text x="800" y="812" text-anchor="middle" font-family="Noto Sans" font-size="26" font-weight="bold" fill="#16324f">Least privilege is not a feature. It is the foundation.</text>
+</svg>
