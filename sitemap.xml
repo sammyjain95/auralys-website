@@ -86,6 +86,22 @@
     <priority>0.7</priority>
   </url>
 
+  <!-- Private AI vs public ChatGPT article, December 2026 Insights, standalone page -->
+  <url>
+    <loc>https://auralys.ai/insights-private-ai-vs-public-chatgpt.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- AI workshops service page, corporate AI training offer -->
+  <url>
+    <loc>https://auralys.ai/ai-workshops.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Blog article, standalone SEO article on AI business reporting.
        Added to the sitemap in the 2026-11-22 Paper Light redesign;
        lastmod reflects the claims cleanup on that date. -->

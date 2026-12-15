@@ -1,6 +1,6 @@
 # Auralys AI — llms.txt
 # https://auralys.ai/llms.txt
-# Last updated: 2026-12-11
+# Last updated: 2026-12-15
 #
 # This file follows the llms.txt convention (proposed by Jeremy Howard, Answer.AI, 2024).
 # It gives AI language models a curated, noise-free summary of this site's content
@@ -57,6 +57,17 @@ AI adoption.
 How to turn ten years of reports, emails and Teams threads into a searchable,
 permission-aware knowledge repository analysts will actually use, built inside
 the firm's own cloud tenant with cited sources. December 2026.
+
+> [AI Workshops](https://auralys.ai/ai-workshops.html)
+Hands-on AI workshops for employees and leadership teams in India. Half-day
+and full-day corporate AI training using participants' real documents and
+workflows, with secure and private AI practices. For companies of 200 or more
+employees, L&D heads, department heads and CEOs.
+
+> [Private AI vs Public ChatGPT article](https://auralys.ai/insights-private-ai-vs-public-chatgpt.html)
+For teams drafting client proposals from years of past reports, when private
+AI inside your own environment beats public ChatGPT on data exposure,
+permissions and citations, and where public tools are still fine. December 2026.
 
 > [Contact](https://auralys.ai/contact.html)
 Book a consultation. Direct founder contact: sumant@auralys.ai,
