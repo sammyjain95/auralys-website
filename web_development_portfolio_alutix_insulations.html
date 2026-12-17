@@ -90,8 +90,8 @@ details { border-radius:10px; }
 .alx-stat-unit{font-size:.42em;line-height:1.1;color:#ffe39a;margin-bottom:.22em;font-weight:800;letter-spacing:0;}
 .alx-stat-label{display:block !important;color:#f3f8fa !important;font-size:17px !important;font-weight:700 !important;line-height:1.3 !important;margin:0 0 8px 0 !important;}
 .alx-stat-note{display:block !important;color:#b9d2dc !important;font-size:14px !important;line-height:1.55 !important;margin:0 !important;max-width:22ch;}
-.alx-stat-value-range{align-items:flex-end;gap:8px;flex-wrap:wrap;font-size:clamp(28px,3vw,40px) !important;}
-.alx-stat-value-range small{font-size:.42em;color:#9ec0ce;font-weight:700;margin:0 2px .28em 2px;letter-spacing:0;text-transform:lowercase;}
+.alx-stat-value-range{align-items:flex-end;gap:6px;flex-wrap:wrap;font-size:clamp(34px,4vw,52px) !important;line-height:.95;}
+.alx-stat-value-range .alx-stat-unit{font-size:.38em;margin-bottom:.28em;}
 @media (max-width: 1100px){.alx-stats-pro{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width: 640px){
   .alx-stats-pro{grid-template-columns:1fr;gap:14px;}
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', function(){
       </span>
       <span class="alx-stat-kicker">Built for extremes</span>
     </div>
-    <b class="alx-stat-value alx-stat-value-range"><span>−50°C</span><small>to</small><span>110°C</span></b>
+    <b class="alx-stat-value alx-stat-value-range"><span>−50</span><span class="alx-stat-unit">°C to</span><span>110</span><span class="alx-stat-unit">°C</span></b>
     <span class="alx-stat-label">Operating range</span>
     <span class="alx-stat-note">Stable performance across hot and cold conditions</span>
   </div>
