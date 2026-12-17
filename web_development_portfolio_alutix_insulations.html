@@ -81,7 +81,7 @@ details { border-radius:10px; }
 .alx-footer { border-top:1px solid rgba(255,255,255,.08); }
 
 /* Improved stats section */
-.alx-stats-pro{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,.78fr) minmax(0,2.15fr) minmax(0,.74fr);gap:18px;margin-top:44px;}
+.alx-stats-pro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-top:44px;}
 .alx-stat-pro{background:linear-gradient(180deg,#12384a 0%,#0c2e3e 100%) !important;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:24px 22px 22px;box-shadow:0 10px 24px rgba(12,46,62,.12);min-width:0;}
 .alx-stat-top{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
 .alx-stat-icon{width:38px;height:38px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:rgba(253,185,19,.14);color:#fdb913;flex:0 0 auto;}
@@ -90,16 +90,18 @@ details { border-radius:10px; }
 .alx-stat .alx-stat-unit, .alx-stat-value .alx-stat-unit{display:inline-block !important;font-size:1em !important;line-height:1;color:#fdb913 !important;margin-bottom:0 !important;font-weight:900 !important;letter-spacing:-.02em;}
 .alx-stat-label{display:block !important;color:#f3f8fa !important;font-size:17px !important;font-weight:700 !important;line-height:1.3 !important;margin:0 0 8px 0 !important;}
 .alx-stat-note{display:block !important;color:#b9d2dc !important;font-size:14px !important;line-height:1.55 !important;margin:0 !important;max-width:22ch;}
-.alx-stat-value-range{align-items:flex-end;gap:8px;flex-wrap:nowrap !important;font-size:clamp(34px,3.8vw,56px) !important;line-height:.95;white-space:nowrap;color:#fdb913 !important;}
-.alx-stat-value-range .alx-stat-num{font-size:1.18em;line-height:.9;}
+.alx-stat-value-range{align-items:flex-end;gap:8px;flex-wrap:nowrap !important;font-size:clamp(30px,2.8vw,48px) !important;line-height:.95;white-space:nowrap;color:#fdb913 !important;}
+.alx-stat-value-range .alx-stat-num{font-size:1.15em;line-height:.9;}
 .alx-stat-value-range .alx-stat-unit{font-size:.52em !important;margin-bottom:.1em !important;color:#fdb913 !important;font-weight:900 !important;}
 .alx-stat-temp .alx-stat-value-range span{color:#fdb913;}
-.alx-stat-temp .alx-stat-note{white-space:nowrap;max-width:none !important;font-size:13px !important;}
-@media (max-width: 1100px){.alx-stats-pro{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.alx-stat-temp .alx-stat-note{white-space:nowrap;max-width:none !important;font-size:12.5px !important;}
+@media (max-width: 1180px){.alx-stats-pro{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width: 640px){.alx-stats-pro{grid-template-columns:1fr;}}
 @media (max-width: 640px){
-  .alx-stats-pro{grid-template-columns:1fr;gap:14px;}
+  .alx-stats-pro{gap:14px;}
   .alx-stat-pro{padding:20px 18px;}
-  .alx-stat-note{max-width:none;}
+  .alx-stat-note{max-width:none !important;white-space:normal !important;}
+  .alx-stat-value-range{white-space:normal !important;flex-wrap:wrap !important;}
 }
 
 /* Fix: reveal elements were hidden because Next.js runtime was removed */
