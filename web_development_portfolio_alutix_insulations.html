@@ -98,9 +98,14 @@ details { border-radius:10px; }
   .alx-stat-pro{padding:20px 18px;}
   .alx-stat-note{max-width:none;}
 }
+
+/* Fix: reveal elements were hidden because Next.js runtime was removed */
+.alx-reveal{opacity:1 !important;transform:none !important;}
 </style>
 <script id="design-optimizations-js">
 document.addEventListener('DOMContentLoaded', function(){
+  // Make reveal elements visible (no Next.js runtime in standalone)
+  document.querySelectorAll('.alx-reveal').forEach(function(el){ el.classList.add('is-in'); });
   // Add sticky mobile CTA (quote + WhatsApp)
   if(!document.querySelector('.alx-sticky-cta-wrap')){
     var wrap = document.createElement('div');
