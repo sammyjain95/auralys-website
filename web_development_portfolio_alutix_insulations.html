@@ -122,6 +122,11 @@ details { border-radius:10px; }
   width:22px;
   height:22px;
 }
+
+/* Interactive fixes */
+.alx-audience-chip.active, .alx-audience-chip:hover{background:#166a43 !important;color:#fff !important;border-color:#166a43 !important;}
+.alx-filter-btn{cursor:pointer;}
+.alx-app-tab{cursor:pointer;}
 </style>
 <script id="design-optimizations-js">
 document.addEventListener('DOMContentLoaded', function(){
@@ -159,6 +164,150 @@ document.addEventListener('DOMContentLoaded', function(){
       if(!id || id === '#') return;
       var el = document.querySelector(id);
       if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+
+  // --- Fix interactive buttons (static export has no React runtime) ---
+
+  // Generic tab/toggle handler: makes clicked button active in its group
+  function activateButtonGroup(containerSelector, btnSelector, onChange){
+    document.querySelectorAll(containerSelector).forEach(function(group){
+      var btns = Array.from(group.querySelectorAll(btnSelector));
+      btns.forEach(function(btn, idx){
+        btn.addEventListener('click', function(){
+          btns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected','true');
+          if(onChange) onChange(btn, idx, btns, group);
+        });
+      });
+    });
+  }
+
+  // Product filters
+  activateButtonGroup('.alx-filters', '.alx-filter-btn', function(btn){
+    var label = btn.textContent.trim().toLowerCase();
+    var cards = document.querySelectorAll('.alx-product-card');
+    cards.forEach(function(card){
+      var cat = (card.querySelector('.alx-product-cat')?.textContent || '').trim().toLowerCase();
+      var title = (card.querySelector('h3')?.textContent || '').trim().toLowerCase();
+      var show = true;
+      if(label === 'all products') show = true;
+      else if(label === 'air bubble insulation') show = cat.includes('air bubble');
+      else if(label === 'packaging') show = cat.includes('packaging');
+      else if(label === 'foil tape') show = title.includes('foil tape');
+      else if(label === 'accessories') show = cat.includes('foil tape') && !title.includes('foil tape');
+      else show = true;
+      card.style.display = show ? '' : 'none';
+    });
+  });
+
+  // App tabs (only first panel exists in static export; update panel content)
+  var appData = {
+    'Metal Buildings & Warehouses': {kicker:'NEW SHEDS & RETROFITS', title:'Metal Buildings & Warehouses', body:'Stabilises indoor temperatures in large-span metal structures, cutting heat gain in summer and heat loss in cooler months.', rec:'Victor 4 mm · Classic 6 mm · Star 8 mm'},
+    'Poultry Sheds & Farms': {kicker:'LIVESTOCK COMFORT', title:'Poultry Sheds & Farms', body:'Helps maintain a steadier shed temperature, reducing heat stress on birds and supporting better productivity.', rec:'Victor 4 mm · Classic 6 mm · Star 8 mm'},
+    'Sports Complexes': {kicker:'LARGE INDOOR SPACES', title:'Sports Complexes', body:'Reduces radiant heat from wide roof spans so indoor sports areas stay more comfortable for players and visitors.', rec:'Classic 6 mm · Star 8 mm · Master 12 mm'},
+    'Banquets & Showrooms': {kicker:'COMFORT FOR GUESTS', title:'Banquets & Showrooms', body:'Improves comfort in high-ceiling venues and reduces air-conditioning load during events and peak hours.', rec:'Classic 6 mm · Noble 6 mm · Star 8 mm'},
+    'Goods Transport': {kicker:'ON THE MOVE', title:'Goods Transport', body:'Protects temperature-sensitive goods in truck bodies and containers by reflecting radiant heat during transit.', rec:'Victor 4 mm · Bubble Packaging Cover'},
+    'Residential Buildings': {kicker:'HOMES & ROOFTOPS', title:'Residential Buildings', body:'A quick retrofit under roof sheets that helps keep top floors cooler and reduces electricity bills.', rec:'Victor 4 mm · Classic 6 mm'},
+    'HVAC Ducts': {kicker:'DUCT INSULATION', title:'HVAC Ducts', body:'Wraps ducts to reduce thermal losses and condensation, helping HVAC systems run more efficiently.', rec:'Aluminium Foil Tape · Victor 4 mm'},
+    'Insulated Packaging': {kicker:'PACK & SHIP', title:'Insulated Packaging', body:'Bubble and foil packaging solutions protect goods from heat, shocks, and moisture during storage and shipping.', rec:'Bubble Films Rolls · Insulated Packaging Material'}
+  };
+  activateButtonGroup('.alx-app-tabs', '.alx-app-tab', function(btn){
+    var name = btn.textContent.trim();
+    var panel = document.querySelector('.alx-app-panel');
+    if(!panel) return;
+    var data = appData[name];
+    if(!data) return;
+    var kicker = panel.querySelector('.alx-kicker');
+    var h = panel.querySelector('h3, h2');
+    var body = panel.querySelector('.alx-app-copy > p');
+    var rec = panel.querySelector('.alx-app-rec span:last-child, .alx-app-rec div:last-child, .alx-app-rec');
+    if(kicker) kicker.textContent = data.kicker;
+    if(h) h.textContent = data.title;
+    if(body) body.textContent = data.body;
+    // update recommendation text (last text node/span inside rec)
+    var recEl = panel.querySelector('.alx-app-rec');
+    if(recEl){
+      var spans = recEl.querySelectorAll('span, div');
+      if(spans.length > 1) spans[spans.length-1].textContent = data.rec;
+      else recEl.textContent = 'TYPICALLY SPECIFIED\n' + data.rec;
+    }
+  });
+
+  // Season toggle (Summer/Winter) - only summer content rendered in static export
+  activateButtonGroup('#how .alx-toggle', 'button', function(btn){
+    var season = btn.textContent.trim().toLowerCase();
+    // swap summer/winter wording in the visible how section if present
+    var summerEls = document.querySelectorAll('[data-season="summer"]');
+    var winterEls = document.querySelectorAll('[data-season="winter"]');
+    if(summerEls.length || winterEls.length){
+      summerEls.forEach(function(el){ el.style.display = season==='summer' ? '' : 'none'; });
+      winterEls.forEach(function(el){ el.style.display = season==='winter' ? '' : 'none'; });
+    } else {
+      // No alternate content in static export; show a small inline note
+      var noteId = 'alx-season-note';
+      var note = document.getElementById(noteId);
+      if(season === 'winter'){
+        if(!note){
+          note = document.createElement('p');
+          note.id = noteId;
+          note.style.cssText = 'margin-top:12px;font-size:14px;color:#5b7280;font-style:italic;';
+          var toggle = document.querySelector('#how .alx-toggle');
+          if(toggle && toggle.parentNode) toggle.parentNode.insertBefore(note, toggle.nextSibling);
+        }
+        note.textContent = 'Winter mode: the same reflective layer helps retain indoor heat by reducing radiant heat loss.';
+        note.style.display = 'block';
+      } else if(note){
+        note.style.display = 'none';
+      }
+    }
+  });
+
+  // Layer count toggle - only single layer content rendered in static export
+  activateButtonGroup('#anatomy .alx-toggle', 'button', function(btn){
+    var label = btn.textContent.trim().toLowerCase();
+    var noteId = 'alx-layer-note';
+    var note = document.getElementById(noteId);
+    if(label !== 'single layer'){
+      if(!note){
+        note = document.createElement('p');
+        note.id = noteId;
+        note.style.cssText = 'margin-top:14px;font-size:14px;color:#5b7280;font-style:italic;';
+        var toggle = document.querySelector('#anatomy .alx-toggle');
+        if(toggle && toggle.parentNode) toggle.parentNode.insertBefore(note, toggle.nextSibling);
+      }
+      var msg = {
+        'double layer': 'Double layer: adds an extra bubble + foil layer for higher thermal resistance (used in products like Classic/Noble/Star/Master/Prime).',
+        'triple layer': 'Triple layer: three bubble layers for demanding heat conditions (Trio).',
+        'four layer': 'Four layer: maximum insulation thickness for the toughest environments (Pro).'
+      };
+      note.textContent = msg[label] || 'Selected: ' + btn.textContent.trim();
+      note.style.display = 'block';
+    } else if(note){
+      note.style.display = 'none';
+    }
+  });
+
+  // Audience chips
+  document.querySelectorAll('.alx-audience-chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      document.querySelectorAll('.alx-audience-chip').forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var name = chip.textContent.trim();
+      var quote = document.querySelector('#quote');
+      if(quote) quote.scrollIntoView({behavior:'smooth', block:'start'});
+      var msg = document.querySelector('#quote textarea, textarea');
+      if(msg) msg.value = 'I am insulating a ' + name.toLowerCase() + '. Please share the right product and a quote.';
+      // try to select in dropdown
+      var sel = document.querySelector('#quote select, select');
+      if(sel){
+        var map = {'Warehouse':'Warehouse / factory shed','Poultry shed':'Poultry farm shed','Banquet hall':'Banquet hall / showroom','Home':'Home / residential roof','Truck body':'Transport vehicle / container'};
+        var want = (map[name] || name).toLowerCase();
+        var opts = Array.from(sel.options);
+        var match = opts.find(function(o){ return o.textContent.toLowerCase().includes(want.split(' ')[0]); });
+        if(match) sel.value = match.value;
+      }
     });
   });
 });
