@@ -101,6 +101,22 @@ details { border-radius:10px; }
 
 /* Fix: reveal elements were hidden because Next.js runtime was removed */
 .alx-reveal{opacity:1 !important;transform:none !important;}
+
+/* Icon alignment fix */
+.alx-stat-icon,
+.alx-contact-icon{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  line-height:0 !important;
+  flex-shrink:0;
+}
+.alx-stat-icon svg,
+.alx-contact-icon svg{
+  display:block !important;
+  width:22px;
+  height:22px;
+}
 </style>
 <script id="design-optimizations-js">
 document.addEventListener('DOMContentLoaded', function(){
