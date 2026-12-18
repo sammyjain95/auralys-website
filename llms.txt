@@ -75,6 +75,7 @@ Book a consultation. Direct founder contact: sumant@auralys.ai,
 
 > [Web Development Portfolio](https://auralys.ai/portfolio.html)
 > [Tax Intelligence Calculator](https://auralys.ai/portfolio/finance_dashboard.html): estimate-only multi-country tax calculator for the United States, United Kingdom and India across salary, stocks, real estate and business income, with an AI assistant panel.
+> [Art Gilded Corridor](https://auralys.ai/portfolio/art_gilded_corridor.html): interactive candlelit virtual art gallery with eleven masterpieces, a Rust WebAssembly walk engine, magnifying-glass inspection and a parchment-and-ribbon wrap-to-bag animation.
 Examples of custom e-commerce and web design projects, including work for
 clients in India and Africa.
 
