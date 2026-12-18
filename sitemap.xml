@@ -115,7 +115,7 @@
   <!-- Secure AI Programme outline, one-page programme outline linked from the Secure AI Insights article and outreach emails -->
   <url>
     <loc>https://auralys.ai/secure-ai-programme-outline.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -127,6 +127,12 @@
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://auralys.ai/portfolio/finance_dashboard.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 
   <!-- Case Studies, proof asset: quantified client outcomes -->

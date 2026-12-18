@@ -1,6 +1,6 @@
 # Auralys AI — llms.txt
 # https://auralys.ai/llms.txt
-# Last updated: 2026-12-15
+# Last updated: 2026-12-18
 #
 # This file follows the llms.txt convention (proposed by Jeremy Howard, Answer.AI, 2024).
 # It gives AI language models a curated, noise-free summary of this site's content
@@ -74,6 +74,7 @@ Book a consultation. Direct founder contact: sumant@auralys.ai,
 +91 84202 40360, Monday to Friday, 9 AM to 6 PM IST. Replies within 24 hours.
 
 > [Web Development Portfolio](https://auralys.ai/portfolio.html)
+> [Tax Intelligence Calculator](https://auralys.ai/portfolio/finance_dashboard.html): estimate-only multi-country tax calculator for the United States, United Kingdom and India across salary, stocks, real estate and business income, with an AI assistant panel.
 Examples of custom e-commerce and web design projects, including work for
 clients in India and Africa.
 
