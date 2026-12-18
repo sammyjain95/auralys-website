@@ -166,11 +166,12 @@
     border:1px solid rgba(201,163,92,.45);color:var(--ink);
     background:rgba(20,15,10,.55);backdrop-filter:blur(6px);
     display:grid;place-items:center;font-size:19px;line-height:1;
-    transition:background .25s ease,transform .25s ease;
+    transition:background .25s ease,transform .25s ease,opacity .3s ease;
   }
   .close:hover,.navbtn:hover{background:rgba(60,44,20,.75);transform:scale(1.06)}
   .close{top:calc(16px + env(safe-area-inset-top));right:clamp(16px,3vw,34px)}
-  .navbtn{top:50%;transform:translateY(-50%)}
+  .navbtn{top:50%;transform:translateY(-50%);opacity:0}
+  @media (hover:none){.navbtn{opacity:.45}}
   .navbtn:hover{transform:translateY(-50%) scale(1.06)}
   .navbtn.prev{left:clamp(10px,2.4vw,30px)}
   .navbtn.next{right:clamp(10px,2.4vw,30px)}
@@ -210,13 +211,27 @@
   .overlay.lights-out .lightswitch .lever{transform:rotate(-24deg)}
   .overlay.lights-out .lightswitch .lever::after{box-shadow:none;
     background:radial-gradient(circle at 36% 32%,#8a7a5c,#5d4c30 70%)}
+
+  .lightswitch .spot{width:34px;height:34px;flex:none;overflow:visible}
+  .lightswitch .spot .beam{transition:opacity .4s ease;opacity:.9}
+  .lightswitch .spot .bulb{filter:drop-shadow(0 0 5px rgba(255,214,120,.95))}
+  .overlay.lights-out .lightswitch .spot .beam{opacity:0}
+  .overlay.lights-out .lightswitch .spot .bulb{fill:#6b5a3a;filter:none}
+  .overlay.lights-out .lightswitch .spot .shade{fill:#5d4c30}
   .lightswitch .lab{font-family:var(--caps);font-size:9px;font-weight:600;letter-spacing:.26em;
     text-transform:uppercase;color:var(--ink-dim);text-align:left;line-height:1.7}
   .lightswitch .lab b{display:block;color:var(--brass-bright);font-weight:600}
-  @media (max-width:1099px){
+  @media (min-width:700px) and (max-width:1099px){
+    .story{width:20vw}
+    .story.left{left:3vw}.story.right{right:3vw}
+    .story p{font-size:15px;line-height:1.55}
+    .overlay:not(.lights-out) .artwrap img{max-width:44vw}
+  }
+  @media (max-width:699px){
     .overlay{display:block}
     .story{position:static;transform:none;width:min(88vw,560px);margin:22px auto 0}
-    .overlay:not(.lights-out) .artwrap img{max-width:min(88vw,980px)}
+    .overlay:not(.lights-out) .artwrap img{max-width:min(88vw,980px);max-height:42vh}
+    .story p{font-size:16px}
     .stage{gap:14px;padding:64px 0 30px}
   }
 
@@ -400,7 +415,17 @@
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="capTitle" hidden>
   <button class="lightswitch" id="lightSwitch" role="switch" aria-checked="true" aria-label="Gallery light: show or hide the artwork story">
-    <span class="plate"><span class="lever"></span></span>
+    <svg class="spot" viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe9b0" stop-opacity=".95"/>
+        <stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/>
+      </linearGradient></defs>
+      <polygon class="beam" points="17,20 31,20 42,46 6,46" fill="url(#beamG)"/>
+      <rect x="10" y="4" width="28" height="3.4" rx="1.7" fill="#a37f42"/>
+      <rect x="22.6" y="7.4" width="2.8" height="5" fill="#8a6a34"/>
+      <path class="shade" d="M15 12 L33 12 L29.5 21 L18.5 21 Z" fill="#c9a35c" stroke="#6e5226" stroke-width="1"/>
+      <ellipse class="bulb" cx="24" cy="21" rx="5.5" ry="1.9" fill="#fff3cf"/>
+    </svg>
     <span class="lab">Gallery<b>Light</b></span>
   </button>
   <button class="close" id="closeBtn" aria-label="Close painting">&times;</button>
@@ -646,6 +671,18 @@ addBagBtn.addEventListener("click",()=>{
 });
 document.getElementById("closeBtn").addEventListener("click",closePainting);
 const lightSwitch=document.getElementById("lightSwitch");
+/* arrows stay hidden over the story text, fading in as the cursor nears */
+const navBtns=[document.getElementById("prevBtn"),document.getElementById("nextBtn")];
+overlay.addEventListener("pointermove",e=>{
+  if(e.pointerType!=="mouse")return;
+  for(const b of navBtns){
+    const r=b.getBoundingClientRect();
+    const d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));
+    b.style.opacity=String(Math.max(0,Math.min(1,(170-d)/110)));
+  }
+});
+overlay.addEventListener("pointerleave",()=>{for(const b of navBtns)b.style.opacity="";});
+
 lightSwitch.addEventListener("click",()=>{
   const out=overlay.classList.toggle("lights-out");
   lightSwitch.setAttribute("aria-checked",String(!out));
