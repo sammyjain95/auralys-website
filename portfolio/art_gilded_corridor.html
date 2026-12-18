@@ -487,6 +487,11 @@ const overlay=document.getElementById("overlay");
 const artwrap=document.getElementById("artwrap");
 const artImg=document.getElementById("artImg");
 const lensEl=document.getElementById("lens");
+if(matchMedia("(hover:none)").matches){
+  document.querySelector(".caption .h").firstChild.textContent="Drag the ";
+  document.querySelector(".caption .h b").textContent="handle";
+  document.querySelector(".caption .h").childNodes[2].textContent=" to inspect the paint  \u00b7  ";
+}
 const lensHandle=document.getElementById("lensHandle");
 const capTitle=document.getElementById("capTitle");
 const capArtist=document.getElementById("capArtist");
@@ -670,7 +675,12 @@ scene.addEventListener("click",e=>{
 /* magnifier aiming */
 function aimFromEvent(e){
   const r=artImg.getBoundingClientRect();
-  engine.lensAim((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+  let x=e.clientX, y=e.clientY;
+  if(e.pointerType==="touch"||e.pointerType==="pen"){
+    const size=lensEl.offsetWidth||168;
+    x+=size*0.20; y-=size*0.71;
+  }
+  engine.lensAim((x-r.left)/r.width,(y-r.top)/r.height);
 }
 artwrap.addEventListener("pointermove",e=>{if(engine&&openIndex>=0)aimFromEvent(e)});
 artwrap.addEventListener("pointerdown",e=>{if(engine&&openIndex>=0)aimFromEvent(e)});
