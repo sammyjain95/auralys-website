@@ -330,7 +330,7 @@
 
 <div class="intro" id="intro">
   <h1>Walk the<br><em>hallway.</em></h1>
-  <p>Eleven great paintings by candlelight, and a final masterpiece waiting at the end of the hall. Scroll to walk past them. Click one and it comes down off the wall for a closer look.</p>
+  <p>Eleven great paintings by candlelight, and a final masterpiece waiting at the end of the hall. The hall auto-walks past them; scroll any time to take over. Click one and it comes down off the wall for a closer look.</p>
 </div>
 
 <div class="endnote" id="endnote">
@@ -344,7 +344,7 @@
 </div>
 
 <footer class="hud">
-  <div class="hint">Scroll to walk &nbsp;·&nbsp; Click a painting</div>
+  <div class="hint">Auto-walking · scroll to take over &nbsp;·&nbsp; Click a painting</div>
   <div class="progress">
     <div class="track"><i id="trackFill"></i></div>
     <div class="count" id="count">01 / 11</div>
@@ -506,9 +506,13 @@ const nodes=WORKS.map((work,i)=>{
 });
 
 let engine=null, openIndex=-1, approachTimer=null, lastNow=-1;
+const autoWalk={dir:1,lastInteract:-1e9,dwellUntil:0,speed:0.42};
+window.__autoWalk=autoWalk;
+function noteInteract(){autoWalk.lastInteract=performance.now()}
 
 function approach(i){
   if(!engine||openIndex>=0)return;
+  noteInteract();
   engine.walkTo(i*2.0-(i===WORKS.length-1?1.8:0.92));
   clearTimeout(approachTimer);
   approachTimer=setTimeout(()=>openPainting(i), reduced?60:720);
@@ -586,6 +590,7 @@ document.getElementById("nextBtn").addEventListener("click",()=>openPainting(ope
 overlay.addEventListener("click",e=>{if(e.target===overlay)closePainting()});
 addEventListener("keydown",e=>{
   if(!engine)return;
+  noteInteract();
   if(openIndex>=0){
     if(e.key==="Escape")closePainting();
     if(e.key==="ArrowRight")openPainting(openIndex+1);
@@ -598,6 +603,7 @@ addEventListener("keydown",e=>{
 
 addEventListener("wheel",e=>{
   if(!engine)return;
+  noteInteract();
   e.preventDefault();
   if(openIndex>=0){
     engine.lensZoom(Math.exp(-e.deltaY*0.0011));
@@ -625,6 +631,7 @@ function hitPainting(x,y){
   return best;
 }
 scene.addEventListener("pointerdown",e=>{
+  noteInteract();
   drag={startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,moved:false,
         painting:hitPainting(e.clientX,e.clientY)};
   scene.dataset.dragged="";
@@ -692,6 +699,16 @@ function frame(now){
   requestAnimationFrame(frame);
   if(!engine)return;
   const dt=Math.min((now-lastT)/1000,0.25); lastT=now;
+  if(!reduced&&openIndex<0&&now-autoWalk.lastInteract>4000&&now>=autoWalk.dwellUntil){
+    const zNow=engine.cameraZ();
+    if(autoWalk.dir>0&&zNow>=18.05){autoWalk.dir=-1;autoWalk.dwellUntil=now+3500}
+    else if(autoWalk.dir<0&&zNow<=-1.65){autoWalk.dir=1;autoWalk.dwellUntil=now+2500}
+    else{
+      const toEnd=autoWalk.dir>0?18.2-zNow:zNow+1.8;
+      const ease=Math.max(0.25,Math.min(1,toEnd/2.2));
+      engine.walkBy(autoWalk.dir*autoWalk.speed*ease*dt);
+    }
+  }
   if(reduced){for(let k=0;k<24;k++)engine.step(1/60)}
   else{let rest=dt;while(rest>0){const h=Math.min(rest,1/60);engine.step(h);rest-=h}}
   const z=engine.cameraZ();
