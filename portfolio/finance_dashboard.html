@@ -31,7 +31,7 @@ body{background:radial-gradient(1100px 520px at 85% -10%,rgba(212,175,105,.10),t
 a{color:var(--gold2)}
 .wrap{max-width:1400px;margin:0 auto;padding:0 clamp(16px,3.5vw,44px) 56px}
 header.top{display:flex;align-items:center;gap:16px;padding:22px 0 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:19px;color:var(--gold2);flex-shrink:0}
+.mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;object-fit:cover;display:block;flex-shrink:0;background:var(--cream)}
 .brand h1{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:.4px;line-height:1.1}
 .brand p{font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:var(--muted)}
 .top-right{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -101,7 +101,7 @@ footer li{margin-left:18px;margin-bottom:4px}
 <body>
 <div class="wrap">
 <header class="top">
-  <div class="mark">A</div>
+  <a href="https://auralys.ai" aria-label="Auralys AI home"><img class="mark" src="../assets/auralys_logo.webp" alt="Auralys AI logo" width="42" height="42"></a>
   <div class="brand"><h1>Auralys Private</h1><p>Tax Intelligence</p></div>
   <div class="top-right"><a class="chip" href="../portfolio.html" style="text-decoration:none">Back to portfolio</a><span class="chip">Estimate only, not tax advice</span><span class="chip" id="yearChip">Tax year 2025</span></div>
 </header>
@@ -151,7 +151,7 @@ footer li{margin-left:18px;margin-bottom:4px}
       <div class="field"><label>GBP per 1 USD</label><input type="number" id="fxGbp" step="0.001" min="0.1" value="0.783"></div>
       <div class="field"><label>INR per 1 USD</label><input type="number" id="fxInr" step="0.1" min="1" value="92.3"></div>
     </div>
-    <p class="note">Default rates near market levels on 17 December 2026 (1 USD = 0.783 GBP = 92.3 INR). Edit them to test sensitivity. Comparison ignores residency, treaties, foreign tax credits and local taxes beyond the options shown.</p>
+    <p class="note" id="fxNote">Loading live exchange rates. Fallback defaults near market levels on 17 December 2026 (1 USD = 0.783 GBP = 92.3 INR). Edit them to test sensitivity. Comparison ignores residency, treaties, foreign tax credits and local taxes beyond the options shown.</p>
   </section>
 </div>
 
@@ -171,7 +171,7 @@ footer li{margin-left:18px;margin-bottom:4px}
     <li>United States, tax year 2025: federal brackets and long-term capital gains thresholds per IRS Rev. Proc. 2024-40; standard deduction $15,750 single and $31,500 married filing jointly as raised for 2025. Sources: <a href="https://www.schwab.com/learn/story/taxes-things-to-know-now">Charles Schwab, 2025 tax brackets</a>; <a href="https://legalclarity.org/federal-tax-scale-brackets-rates-and-deductions/">LegalClarity federal tax scale</a>.</li>
     <li>United Kingdom, tax year 2025/26, England, Wales and Northern Ireland: personal allowance £12,570 tapering above £100,000, bands 20/40/45%, dividend allowance £500 with rates 8.75/33.75/39.35%, CGT annual exempt amount £3,000 and rates 18/24%. Sources: <a href="https://www.morethanaccountants.co.uk/knowledge-base/tax-rates-and-allowances-2025-26/">More Than Accountants, 2025/26 rates</a>; <a href="https://www.no-worries.co.uk/blog/uk-tax-bands-and-rates-2025-26/">No Worries, UK tax bands 2025/26</a>. Scotland has different income tax bands and is not covered.</li>
     <li>India, FY 2025-26: new regime slabs to 30% above Rs 24 lakh, standard deduction Rs 75,000, section 87A rebate to Rs 12 lakh of normal taxable income (Rs 60,000, marginal relief above), equity STCG 20%, equity LTCG 12.5% above Rs 1.25 lakh, property LTCG 12.5% without indexation, 4% cess. Sources: <a href="https://cavijaysingh.com/tools/income-tax-calculator/">CA Vijay Singh income tax calculator FY 2025-26</a>; <a href="https://smartsipsolution.com/guides/income-tax-india-fy-2025-26">Smart SIP Solution, old vs new regime</a>.</li>
-    <li>Exchange rate defaults checked 17 December 2026. Source: <a href="https://allonlinecalcs.com/currency-converter?from=USD&to=GBP&amount=100">ECB reference rates via AllOnlineCalcs</a>.</li>
+    <li>Exchange rates load live on page open from the <a href="https://frankfurter.dev">Frankfurter API</a>, which publishes European Central Bank daily reference rates for USD, GBP and INR. The rate date shown in the comparison panel is the ECB reference date. If the feed is unreachable, fallback defaults from 17 December 2026 are used and labelled as such.</li>
   </ul>
   <h4>Simplifications</h4>
   <ul>
@@ -491,6 +491,25 @@ $("askForm").addEventListener("submit",e=>{
 
 renderFields();
 addMsg("Welcome. Pick a country, adjust the income streams, and I will explain the estimate as it changes. Estimate only, not tax advice.","bot");
+
+/* Live exchange rates: ECB daily reference via Frankfurter API */
+(function(){
+  var note=document.getElementById("fxNote");
+  fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=GBP,INR")
+    .then(function(r){ if(!r.ok) throw new Error("fx"); return r.json(); })
+    .then(function(d){
+      if(!d || !d.rates || !d.rates.GBP || !d.rates.INR) throw new Error("fx");
+      document.getElementById("fxGbp").value=Number(d.rates.GBP).toFixed(5);
+      document.getElementById("fxInr").value=Number(d.rates.INR).toFixed(2);
+      var dt=new Date(d.date+"T00:00:00");
+      var nice=dt.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+      note.textContent="Live rates, ECB reference date "+nice+": 1 USD = "+Number(d.rates.GBP).toFixed(5)+" GBP = "+Number(d.rates.INR).toFixed(2)+" INR, via the Frankfurter API. Edit them to test sensitivity. Comparison ignores residency, treaties, foreign tax credits and local taxes beyond the options shown.";
+      update();
+    })
+    .catch(function(){
+      note.textContent="Live rate feed unreachable, showing fallback defaults near market levels on 17 December 2026 (1 USD = 0.783 GBP = 92.3 INR). Edit them to test sensitivity. Comparison ignores residency, treaties, foreign tax credits and local taxes beyond the options shown.";
+    });
+})();
 </script>
 </body>
 </html>
