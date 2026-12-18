@@ -198,6 +198,15 @@
         .slide-dot::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; }
         .slide-dot.active { background: var(--gold-strong); transform: scale(1.3); }
 
+
+        /* Badges and slideshow controls: reveal on hover (pointer devices only) */
+        @media (hover: hover) and (pointer: fine) {
+            .shot-badge, .slide-btn, .slide-counter { opacity: 0; transition: opacity 0.25s ease, transform 0.2s, background 0.2s; }
+            .shot-visual:hover .shot-badge, .shot-visual:focus-within .shot-badge,
+            .shot-visual:hover .slide-btn, .shot-visual:focus-within .slide-btn,
+            .shot-visual:hover .slide-counter, .shot-visual:focus-within .slide-counter { opacity: 1; }
+        }
+
         /* Author meta row, Dribbble style */
         .shot-meta { display: flex; align-items: center; gap: 10px; padding: 14px 4px 0; }
         .shot-meta img.avatar { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--border); flex-shrink: 0; }
@@ -328,7 +337,13 @@
             .footer-grid { grid-template-columns: 1fr; gap: 32px; }
             .footer-brand { grid-column: auto; }
             .footer-bottom { flex-direction: column; text-align: center; }
-            .hero-actions, .cta-actions { flex-direction: column; align-items: stretch; max-width: 340px; margin-left: auto; margin-right: auto; }
+            .hero { padding-left: 18px; padding-right: 18px; }
+            .filter-wrap { padding-left: 18px; padding-right: 18px; }
+            .shots-section { padding-left: 16px; padding-right: 16px; }
+            .shot-visual { aspect-ratio: 33 / 16; border-radius: 16px; }
+            .shot-visual > img { object-position: left center !important; }
+            .shot-meta, .shot-desc { padding-left: 2px; padding-right: 2px; }
+            .hero-actions, .cta-actions { flex-direction: column; align-items: stretch; max-width: 340px; }
             .hero-actions a, .cta-actions a { justify-content: center; text-align: center; padding: 15px 24px; }
             .shot-overlay { opacity: 1; transform: none; }
         }
