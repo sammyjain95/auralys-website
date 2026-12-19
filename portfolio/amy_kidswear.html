@@ -62,19 +62,18 @@ h2 em{font-style:italic;font-weight:500;color:var(--terra)}
 .rack-zone{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:500px}
 .rack-wrap{position:relative;width:min(920px,96vw);height:545px;transition:transform .9s cubic-bezier(.22,1,.36,1);transform-origin:50% 45%}
 .stage.detail-open .rack-wrap{transform:translateX(-17%) scale(1.1)}
-.rod{position:absolute;left:50%;top:-46px;width:3px;height:120px;background:linear-gradient(180deg,transparent,var(--brass));transform:translateX(-50%);border-radius:99px}
-.hub{position:absolute;left:50%;top:64px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E8CF96,var(--brass) 65%,var(--brass-d));transform:translate(-50%,-50%);z-index:5;box-shadow:0 3px 8px rgba(90,70,30,.35)}
-.spokes{position:absolute;left:50%;top:64px;width:min(760px,84vw);height:150px;transform:translate(-50%,0);pointer-events:none;z-index:1}
-.ring{position:absolute;left:50%;top:64px;width:min(800px,88vw);height:158px;transform:translate(-50%,-50%);border:3px solid var(--brass);border-radius:50%;pointer-events:none;z-index:2;box-shadow:0 2px 3px rgba(120,95,45,.25),inset 0 2px 3px rgba(255,240,200,.7)}
-.ring.front{border-color:transparent;border-bottom-color:#D9BC7E;z-index:60;box-shadow:none}
+.rack-svg{position:absolute;left:50%;top:64px;width:min(800px,88vw);height:158px;transform:translate(-50%,-50%);pointer-events:none;z-index:2;overflow:visible}
+.rack-svg.front{z-index:60;filter:drop-shadow(0 5px 5px rgba(96,72,32,.28))}
 .pool{position:absolute;left:50%;bottom:26px;width:min(640px,80vw);height:74px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(74,60,66,.30),transparent 68%);filter:blur(10px);pointer-events:none}
 .rack{position:absolute;inset:0;touch-action:pan-y;cursor:grab;z-index:10;outline-offset:-6px}
 .rack:active{cursor:grabbing}
-.piece{position:absolute;left:50%;top:100px;width:190px;margin-left:-95px;transform-origin:50% -40px;will-change:transform,opacity,filter;background:none;border:0;padding:0;text-align:center}
-.piece .card{display:block;background:none}
+.piece{position:absolute;left:50%;top:134px;width:190px;margin-left:-95px;transform-origin:50% -74px;will-change:transform,opacity,filter;background:none;border:0;padding:0;text-align:center}
+.piece .card{display:block;background:none;position:relative}
 .piece img{width:100%;aspect-ratio:760/1000;object-fit:contain;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 20px 16px rgba(70,54,48,.30))}
-.piece .hook{width:2px;height:34px;background:linear-gradient(180deg,#B9BDC4,#8E939C);margin:0 auto;border-radius:99px;position:relative}
-.piece .hook::before{content:"";position:absolute;top:-9px;left:50%;width:13px;height:13px;border:2px solid #9AA0A8;border-bottom-color:transparent;border-radius:50%;transform:translateX(-50%) rotate(24deg)}
+/* Integrated hanger hook: SVG in cutout-canvas coordinates (760 wide, wooden
+   apex at 380,72), so the stem lands in the apex at every scale. The overlay
+   spans canvas y=-140..140; top:-14% of piece width = -140 canvas units. */
+.piece .hook{position:absolute;left:0;top:-14%;width:100%;height:auto;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(70,54,48,.35))}
 .rack-arrow{position:absolute;top:46%;z-index:70;width:54px;height:54px;border-radius:50%;border:1.5px solid #CFC6C8;background:rgba(255,255,255,.72);backdrop-filter:blur(4px);display:grid;place-items:center;color:var(--ink);opacity:.28;transition:opacity .3s,transform .3s}
 .stage:hover .rack-arrow,.rack-arrow:focus-visible{opacity:1}
 .rack-arrow:hover{transform:scale(1.07)}
@@ -84,7 +83,7 @@ h2 em{font-style:italic;font-weight:500;color:var(--terra)}
 .front-label .idx{font-size:2.7rem;font-weight:300;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
 .front-label .nm{font-size:1.02rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;line-height:1.4;margin:8px 0 4px}
 .front-label .meta{color:var(--muted);font-size:.94rem}
-.front-label .acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.front-label .hint{margin-top:14px;color:var(--muted)}
 .spinning .front-label,.spinning .micro-row .right{opacity:0}
 .spinning .topbar{opacity:.35}
 .ticks{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;gap:7px;z-index:25}
@@ -265,11 +264,11 @@ body.overlay-on .mobile-bar{display:none!important}
  .micro-row{padding:10px 18px 0}.side-label{display:none}
  .rack-zone{min-height:520px}
  .rack-wrap{height:540px;width:100vw}
- .piece{width:152px;margin-left:-76px;top:100px}
- .ring{width:94vw;height:128px}.spokes{width:88vw}
+ .piece{width:152px;margin-left:-76px;top:134px}
+ .rack-svg{width:94vw;height:128px}
  .rack-zone{flex-direction:column;justify-content:flex-start}
  .front-label{position:static;align-self:flex-start;margin:-64px 0 40px 20px;max-width:280px}
- .front-label .idx{font-size:2rem}.front-label .acts{display:none}
+ .front-label .idx{font-size:2rem}
  .ticks{bottom:12px;right:18px} .micro-row .micro{max-width:52%}
  .rack-arrow.prev{left:10px}.rack-arrow.next{right:10px}
  .hero-foot{flex-direction:column;align-items:flex-start;padding:6px 18px 22px}
@@ -318,16 +317,56 @@ body.overlay-on .mobile-bar{display:none!important}
 
   <div class="rack-zone" id="top">
     <div class="rack-wrap" id="rackWrap">
-      <div class="rod" aria-hidden="true"></div>
-      <svg class="spokes" viewBox="0 0 760 150" preserveAspectRatio="none" aria-hidden="true">
-        <line x1="380" y1="0" x2="26" y2="72" stroke="#BE9C58" stroke-width="2.5"/>
-        <line x1="380" y1="0" x2="734" y2="72" stroke="#BE9C58" stroke-width="2.5"/>
+      <svg class="rack-svg" viewBox="0 0 800 158" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brassTube" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F4E3B2"/><stop offset=".32" stop-color="#D9BC7E"/>
+            <stop offset=".58" stop-color="#BE9C58"/><stop offset=".82" stop-color="#8A6D35"/>
+            <stop offset="1" stop-color="#6E5527"/>
+          </linearGradient>
+          <linearGradient id="brassSheen" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#5E4820" stop-opacity=".55"/><stop offset=".22" stop-color="#FFF3D0" stop-opacity=".0"/>
+            <stop offset=".5" stop-color="#FFF6DC" stop-opacity=".5"/><stop offset=".78" stop-color="#FFF3D0" stop-opacity="0"/>
+            <stop offset="1" stop-color="#5E4820" stop-opacity=".55"/>
+          </linearGradient>
+          <linearGradient id="rodGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#6E5527"/><stop offset=".38" stop-color="#E8CF96"/>
+            <stop offset=".62" stop-color="#BE9C58"/><stop offset="1" stop-color="#5E4820"/>
+          </linearGradient>
+          <linearGradient id="rodFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity="1"/>
+          </linearGradient>
+          <mask id="rodMask"><rect x="388" y="-150" width="24" height="235" fill="url(#rodFade)"/></mask>
+          <radialGradient id="hubGrad" cx=".35" cy=".3" r=".85">
+            <stop offset="0" stop-color="#F7E9BE"/><stop offset=".45" stop-color="#D9BC7E"/>
+            <stop offset=".78" stop-color="#9A7C3F"/><stop offset="1" stop-color="#6E5527"/>
+          </radialGradient>
+          <filter id="softBlur" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+        </defs>
+        <ellipse cx="400" cy="150" rx="330" ry="26" fill="rgba(74,60,66,.20)" filter="url(#softBlur)"/>
+        <rect x="396" y="-150" width="8" height="228" rx="4" fill="url(#rodGrad)" mask="url(#rodMask)"/>
+        <polygon points="400,74 44,104 40,116 398,86" fill="url(#brassTube)"/>
+        <polygon points="400,74 756,104 760,116 402,86" fill="url(#brassTube)"/>
+        <line x1="398" y1="76" x2="46" y2="106" stroke="#F4E3B2" stroke-width="1.6" opacity=".8"/>
+        <line x1="402" y1="76" x2="754" y2="106" stroke="#F4E3B2" stroke-width="1.6" opacity=".8"/>
+        <path d="M4,79 A396,75 0 0 1 796,79" fill="none" stroke="#7A5F2E" stroke-width="7.5" stroke-linecap="round" opacity=".92"/>
+        <path d="M4,79 A396,75 0 0 1 796,79" fill="none" stroke="url(#brassTube)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M4,79 A396,75 0 0 1 796,79" fill="none" stroke="url(#brassSheen)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M60,44 A396,75 0 0 1 740,44" fill="none" stroke="#FFF3D0" stroke-width="1.8" opacity=".55" stroke-linecap="round"/>
+        <circle cx="400" cy="79" r="17" fill="url(#hubGrad)"/>
+        <circle cx="400" cy="79" r="17" fill="none" stroke="#6E5527" stroke-width="1.4" opacity=".6"/>
+        <circle cx="400" cy="79" r="10.5" fill="none" stroke="#8A6D35" stroke-width="2.4"/>
+        <circle cx="400" cy="79" r="5" fill="url(#hubGrad)" stroke="#6E5527" stroke-width="1"/>
+        <ellipse cx="394" cy="71" rx="6" ry="3.6" fill="#FFF6DC" opacity=".75"/>
       </svg>
-      <div class="ring" aria-hidden="true"></div>
-      <div class="hub" aria-hidden="true"></div>
       <div class="pool" aria-hidden="true"></div>
-      <div class="rack" id="rack" tabindex="0" role="listbox" aria-label="Round rack of twelve styles. Drag, scroll sideways, or use arrow keys to turn the rack. Press Enter to open the front style."></div>
-      <div class="ring front" aria-hidden="true"></div>
+      <div class="rack" id="rack" tabindex="0" role="listbox" aria-label="Round rack of twelve styles. Drag, scroll sideways, or use arrow keys to turn the rack. Tap a style, or press Enter, to open its details."></div>
+      <svg class="rack-svg front" viewBox="0 0 800 158" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M4,79 A396,75 0 0 0 796,79" fill="none" stroke="#6E5527" stroke-width="9" stroke-linecap="round"/>
+        <path d="M4,79 A396,75 0 0 0 796,79" fill="none" stroke="url(#brassTube)" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M4,79 A396,75 0 0 0 796,79" fill="none" stroke="url(#brassSheen)" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M120,128 A396,75 0 0 0 680,128" fill="none" stroke="#FFF3D0" stroke-width="2" opacity=".6" stroke-linecap="round"/>
+      </svg>
     </div>
     <button class="rack-arrow prev" id="rackPrev" aria-label="Previous style"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="rack-arrow next" id="rackNext" aria-label="Next style"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -335,10 +374,7 @@ body.overlay-on .mobile-bar{display:none!important}
       <div class="idx" id="flIdx">01</div>
       <div class="nm" id="flName"></div>
       <div class="meta" id="flMeta"></div>
-      <div class="acts">
-        <button class="btn btn-dark btn-sm" id="flAdd">Add to enquiry</button>
-        <button class="btn btn-line btn-sm" id="flView">View details</button>
-      </div>
+      <p class="micro hint">Tap a piece for details &amp; enquiry</p>
     </div>
     <div class="ticks" id="ticks" role="tablist" aria-label="Choose a style on the rack"></div>
   </div>
@@ -689,15 +725,25 @@ function loadWasm(){
 
 /* ============ RACK DOM ============ */
 var rack=$("rack"),stage=$("stage"),pieces=[],ticks=[];
+/* Hanger hook in cutout-canvas coordinates: wooden apex is (380,72) in the
+   760x1000 canvas; stem descends into the apex, collar covers the joint. */
+var HOOK_SVG='<svg class="hook" viewBox="0 -140 760 280" aria-hidden="true">'
+ +'<defs><linearGradient id="hookSteel" x1="0" y1="0" x2="1" y2="0">'
+ +'<stop offset="0" stop-color="#565D66"/><stop offset=".42" stop-color="#D7DCE3"/>'
+ +'<stop offset=".68" stop-color="#9AA1AA"/><stop offset="1" stop-color="#4C525B"/></linearGradient></defs>'
+ +'<path d="M380,86 L380,-34 C380,-84 330,-100 308,-70 C290,-46 304,-14 334,-12" fill="none" stroke="rgba(60,52,48,.35)" stroke-width="15" stroke-linecap="round" transform="translate(3,4)"/>'
+ +'<path d="M380,86 L380,-34 C380,-84 330,-100 308,-70 C290,-46 304,-14 334,-12" fill="none" stroke="url(#hookSteel)" stroke-width="14" stroke-linecap="round"/>'
+ +'<path d="M376,80 L376,-34 C376,-80 332,-94 313,-68" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" opacity=".75"/>'
+ +'<ellipse cx="380" cy="76" rx="23" ry="15" fill="url(#hookSteel)" stroke="#4C525B" stroke-width="2.5"/>'
+ +'<ellipse cx="373" cy="71" rx="7" ry="3.6" fill="#FFFFFF" opacity=".8"/></svg>';
 PRODUCTS.forEach(function(p,i){
   var b=document.createElement("button");
-  b.className="piece";b.setAttribute("role","option");
-  b.setAttribute("aria-label",p.name+", "+p.brand+", "+p.age+". Activate to bring to front or open details.");
-  b.innerHTML='<span class="hook" aria-hidden="true"></span><span class="card"><img src="'+img(p)+'" alt="'+p.alt+'" '+(i>2?'loading="lazy"':'')+'></span>';
+  b.className="piece";b.dataset.i=i;b.setAttribute("role","option");
+  b.setAttribute("aria-label",p.name+", "+p.brand+", "+p.age+". Activate to open details.");
+  b.innerHTML='<span class="card"><img src="'+img(p)+'" alt="'+p.alt+'" '+(i>2?'loading="lazy"':'')+'>'+HOOK_SVG+'</span>';
   b.addEventListener("click",function(ev){
     if(dragMoved>7){ev.preventDefault();return}
-    if(engine.front()===i&&Math.abs(engine.vel)<0.6)openDetail(i);
-    else{engine.goto(i);if(detailIdx>=0)showDetail(i)}
+    openDetail(i); // tap any garment: it turns to front and details open
   });
   rack.appendChild(b);pieces.push(b);
   var t=document.createElement("button");
@@ -724,7 +770,16 @@ rack.addEventListener("pointermove",function(e){
   engine.drag(dx/rx*1.15,(now-lastT)/1000);
   lastX=e.clientX;lastT=now;
 });
-function endDrag(){if(!dragging)return;dragging=false;engine.dragEnd();setTimeout(function(){dragMoved=0},60)}
+function endDrag(e){
+  if(!dragging)return;dragging=false;engine.dragEnd();
+  var wasTap=dragMoved<=7;
+  setTimeout(function(){dragMoved=0},60);
+  if(wasTap&&e&&e.type==="pointerup"){
+    var el=document.elementFromPoint(e.clientX,e.clientY);
+    var piece=el&&el.closest?el.closest(".piece"):null;
+    if(piece)openDetail(+piece.dataset.i);
+  }
+}
 rack.addEventListener("pointerup",endDrag);
 rack.addEventListener("pointercancel",endDrag);
 var wheelEnd=null;
@@ -816,8 +871,6 @@ function closeDetail(){
 $("dClose").addEventListener("click",closeDetail);
 $("dPrev").addEventListener("click",function(){var i=(detailIdx-1+N)%N;engine.nudge(-1);showDetail(i)});
 $("dNext").addEventListener("click",function(){var i=(detailIdx+1)%N;engine.nudge(1);showDetail(i)});
-$("flView").addEventListener("click",function(){openDetail(engine.front())});
-$("flAdd").addEventListener("click",function(){addToEnquiry(PRODUCTS[engine.front()].code,1)});
 $("dAdd").addEventListener("click",function(){if(detailIdx>=0)addToEnquiry(PRODUCTS[detailIdx].code,1)});
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){closeDetail();closeDrawer();closeModal()}
