@@ -89,7 +89,7 @@ h2 em{font-style:italic;font-weight:500;color:var(--terra)}
 .spinning .front-label,.spinning .micro-row .right{opacity:0}
 .spinning .topbar{opacity:.35}
 .ticks{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;gap:7px;z-index:25}
-.ticks button{width:26px;height:26px;border:0;background:none;display:grid;place-items:center;padding:0}
+.ticks button{width:26px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
 .ticks i{width:7px;height:7px;border-radius:99px;background:#C4BCC0;display:block;transition:all .35s}
 .ticks button[aria-current="true"] i{width:22px;background:var(--brass-d)}
 .hero-foot{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:0 26px 24px}
@@ -106,10 +106,10 @@ h2 em{font-style:italic;font-weight:500;color:var(--terra)}
 .creds,.ticks{transition:opacity .35s}
 .detail .x{position:absolute;top:14px;right:26px;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--hair);background:#fff;font-size:1.15rem}
 .detail .d-idx{display:flex;align-items:center;gap:14px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:700}
-.detail .d-idx button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--hair);background:#fff}
+.detail .d-idx button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--hair);background:#fff}
 .detail h2{font-family:"Karla",sans-serif;font-size:1.35rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.35;margin:18px 0 6px;color:var(--ink)}
 .detail .price{color:var(--muted);font-size:.95rem;margin:0 0 16px}
-.detail .thumb{background:radial-gradient(ellipse 90% 90% at 50% 40%,#FBF6EE,#F2ECEE);border-radius:22px;overflow:hidden;margin-bottom:18px}
+.detail .thumb{aspect-ratio:4/3.4}.detail .thumb img{width:100%;height:100%;object-fit:contain}.detail .thumb{background:radial-gradient(ellipse 90% 90% at 50% 40%,#FBF6EE,#F2ECEE);border-radius:22px;overflow:hidden;margin-bottom:18px}
 .detail .thumb img{width:100%;height:210px;object-fit:contain;padding:8px;filter:drop-shadow(0 12px 10px rgba(70,54,48,.25))}
 .spec-rows{border-top:1px solid var(--hair)}
 .spec-rows div{display:flex;justify-content:space-between;gap:18px;padding:8px 2px;border-bottom:1px solid var(--hair);font-size:.96rem}
@@ -223,7 +223,7 @@ summary{cursor:pointer;font-weight:800;padding:16px 0;list-style:none;display:fl
 summary::-webkit-details-marker{display:none}
 details p{color:var(--ink2);margin:0 0 18px}
 footer{background:#2E2E38;color:#D9D2C8;border-radius:44px 44px 0 0;margin-top:30px}
-footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:34px;padding:54px 0 30px}
+footer .cols a{display:inline-flex;align-items:center;min-height:44px}footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:34px;padding:54px 0 30px}
 footer h4{color:#fff;margin:0 0 12px}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
 footer a{color:#F2D492}
@@ -285,10 +285,20 @@ body.overlay-on .mobile-bar{display:none!important}
  .modal-grid{grid-template-columns:1fr}.modal-grid>img{min-height:280px;max-height:340px}
  footer .cols{grid-template-columns:1fr}
  .mobile-bar{display:flex}
- body{padding-bottom:92px}
+ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ .auralys-mark{width:44px;height:44px;padding:4px}.wordmark{min-height:44px;display:flex;flex-direction:column;justify-content:center}
+ label.f input,label.f select,label.f textarea{font-size:16px}
+ .detail{overscroll-behavior:contain;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+ .ticks{gap:0}
  section{padding:56px 0 44px}
 }
-@media(max-width:460px){.grid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+@media(max-width:460px){
+ .grid{grid-template-columns:1fr 1fr;gap:12px}
+ .card-p{border-radius:22px}.card-p .bd{padding:12px 12px 14px;gap:6px}
+ .card-p h3{font-size:1rem}.card-p .acts .btn{width:100%;justify-content:center}
+ .fgrid{grid-template-columns:1fr 1fr}.fgrid label.f:first-child{grid-column:1/-1}
+ .steps{grid-template-columns:1fr}
+}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
@@ -815,7 +825,9 @@ function setFrontLabels(i){
   ticks.forEach(function(t,j){t.setAttribute("aria-current",j===i?"true":"false")});
   pieces.forEach(function(el,j){el.setAttribute("aria-selected",j===i?"true":"false");el.tabIndex=j===i?0:-1});
 }
+var rafOn=true,stageVisible=true;
 function frame(now){
+  if(!stageVisible||document.hidden){rafOn=false;return}
   requestAnimationFrame(frame);
   var dt=Math.min(0.05,(now-(frame.last||now))/1000);frame.last=now;
   var idleOk=!hoverPause&&!dragging&&detailIdx<0&&!reduced&&window.scrollY<window.innerHeight;
@@ -852,6 +864,9 @@ function frame(now){
 }
 loadWasm();
 requestAnimationFrame(frame);
+function resumeRack(){if(!rafOn&&stageVisible&&!document.hidden){rafOn=true;frame.last=performance.now();requestAnimationFrame(frame)}}
+if("IntersectionObserver" in window){new IntersectionObserver(function(es){stageVisible=es[0].isIntersecting;resumeRack()},{threshold:0.02}).observe(stage)}
+document.addEventListener("visibilitychange",resumeRack);
 
 /* ============ DETAIL (push-in panel) ============ */
 function specRows(p){
