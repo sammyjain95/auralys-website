@@ -6,13 +6,12 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Address &amp; Light — Kolkata Residences (Concept)</title>
-<meta name="description" content="Address &amp; Light: a quiet-luxury Kolkata real estate concept website by Auralys AI. Editorial slideshows, walkthroughs and a Grid / Map / Split explore toggle with price pins. Sample residences.">
+<meta name="description" content="Address &amp; Light: a quiet-luxury Kolkata real estate concept website by Auralys AI. Editorial slideshows, walkthroughs, an explorable 3D tour and a Grid / Map / Split explore toggle with price pins. Sample residences.">
 <link rel="canonical" href="https://auralys.ai/portfolio/real_estate_website.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Address &amp; Light: Kolkata Real Estate Website Concept">
-<meta property="og:description" content="Designer real estate website concept by Auralys AI: slideshows, walkthroughs and a toggle map with price pins across Kolkata neighbourhoods.">
+<meta property="og:description" content="Designer real estate website concept by Auralys AI: slideshows, walkthroughs, an explorable 3D tour and a toggle map with price pins across Kolkata neighbourhoods.">
 <meta property="og:url" content="https://auralys.ai/portfolio/real_estate_website.html">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -187,6 +186,31 @@ section{padding:84px 0}
 .chapter{min-height:48px;padding:11px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700}
 .chapter.on{background:var(--olive);color:#fff;border-color:var(--olive)}
 .play-btn{width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:1.05rem}
+/* 3D tour entry points */
+.btn.tour{background:var(--bronze);border-color:var(--bronze);color:#fff}
+.btn.tour:hover{background:#75522f;border-color:#75522f}
+.tour-panel{margin-top:30px;background:var(--olive);color:#f4f0e4;border-radius:28px;padding:38px 42px;display:flex;align-items:center;gap:34px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.tour-panel .tp-copy{flex:1 1 420px;min-width:min(420px,100%)}
+.tour-panel .eyebrow{color:var(--bronze-light);margin-bottom:10px}
+.tour-panel h3{font-size:clamp(1.7rem,3.2vw,2.4rem)}
+.tour-panel p{margin:10px 0 0;color:rgba(244,240,228,.94);max-width:620px}
+.tour-panel .tp-modes{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tour-panel .tp-modes span{border:1px solid rgba(244,240,228,.45);border-radius:999px;padding:6px 14px;font-size:.875rem;font-weight:700}
+.tour-panel .btn{background:var(--bronze-light);border-color:var(--bronze-light);color:var(--ink);min-height:56px;padding:14px 28px;font-size:1.02rem}
+.tour-panel .btn:hover{background:#fff;border-color:#fff}
+.tour-panel .btn svg{width:22px;height:22px}
+.detail-tour{margin:6px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.detail-tour .dt-copy{flex:1 1 340px;min-width:min(340px,100%)}
+.detail-tour h3{font-size:1.45rem}
+.detail-tour p{margin:6px 0 0;color:var(--muted);font-size:.9688rem}
+.mp-actions{display:flex;gap:10px}
+.mp-actions .btn{flex:1;padding-inline:14px}
+.mp-note{font-size:.8125rem;color:var(--muted);margin:10px 0 0;text-align:center}
+@media (max-width:620px){
+  .tour-panel{padding:28px 24px}
+  .tour-panel .btn{width:100%}
+  .detail-tour .btn{width:100%}
+}
 /* design slideshow */
 .design-stage{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:21/10;background:var(--dark)}
 .design-stage img{width:100%;height:100%;object-fit:cover}
@@ -394,7 +418,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 60px;color:var(--muted);f
   <div class="wrap">
     <div class="sec-head reveal">
       <div><p class="eyebrow">Walkthrough theatre</p><h2>Walk the home before you drive to it.</h2></div>
-      <p class="lede">Chapters move room to room with a slow pan, the way a good site visit feels. For a live client, real film and 360° tours drop into this same stage.</p>
+      <p class="lede">Chapters move room to room with a slow pan, the way a good site visit feels. Then step inside the sample residence in 3D and walk it at your own pace.</p>
     </div>
     <div class="stage" id="stage">
       <div class="stage-bar" id="stageBar"></div>
@@ -404,6 +428,15 @@ footer{border-top:1px solid var(--line);padding:44px 0 60px;color:var(--muted);f
     <div class="chapters">
       <button class="play-btn" id="playBtn" aria-label="Pause walkthrough">❚❚</button>
       <div id="chapterBtns" style="display:flex;flex-wrap:wrap;gap:10px"></div>
+    </div>
+    <div class="tour-panel">
+      <div class="tp-copy">
+        <p class="eyebrow">Interactive 3D tour · Sample</p>
+        <h3>Step inside, not just past the photographs.</h3>
+        <p>One sample 3 BHK, built from its floor plan: lift the roof in dollhouse view, walk room to room at eye height, or take the guided tour. Try finishes and upgrades and watch the sample total move.</p>
+        <div class="tp-modes" aria-label="Tour modes"><span>Dollhouse</span><span>Walk</span><span>Guided tour</span><span>Day / dusk</span></div>
+      </div>
+      <a class="btn" href="real_estate_3d_tour.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Walk the sample residence in 3D</a>
     </div>
   </div>
 </section>
@@ -555,6 +588,8 @@ const WA_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const MAIL_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>';
 const waLink=msg=>"https://wa.me/918420240360?text="+encodeURIComponent(msg);
 const mailLink=(subject,body)=>"mailto:sumant@auralys.ai?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+/* 3D tour lives on its own page; carry the residence the visitor came from */
+const tourLink=p=>"real_estate_3d_tour.html?from="+encodeURIComponent(p.name+", "+p.area);
 const price=p=>"₹"+p.toFixed(2).replace(/\.?0+$/,"")+" Cr";
 const filtered=()=>PROPERTIES.filter(p=>
  (!filters.area||p.area===filters.area)&&
@@ -670,7 +705,8 @@ function showPreview(p){
   <h3 style="margin-top:8px">${p.name}</h3>
   <div style="color:var(--muted)">${p.area} · ${p.bhk} BHK · ${p.sqft.toLocaleString("en-IN")} sq ft</div>
   <div class="card-price" style="margin:8px 0 14px">${price(p.price)} <small>sample price</small></div>
-  <button class="btn" id="mpView" style="width:100%">View residence</button></div>`;
+  <div class="mp-actions"><button class="btn" id="mpView">View residence</button><a class="btn tour" href="${tourLink(p)}">3D tour</a></div>
+  <p class="mp-note">3D tour walks one sample 3 BHK layout.</p></div>`;
  el.classList.add("show");
  $("#mpView").addEventListener("click",()=>openDetail(p.id));
  $("#mpClose").addEventListener("click",()=>el.classList.remove("show"));
@@ -832,6 +868,13 @@ function openDetail(id){
   <div class="detail-body">
     <p class="eyebrow">${p.area}, Kolkata · ${p.status}</p>
     <h2>${p.name}</h2>
+    <div class="detail-tour" style="margin-top:24px">
+      <div class="dt-copy">
+        <h3>Walk the layout in 3D</h3>
+        <p>Our interactive tour walks one sample 3 BHK floor plan, dollhouse to eye-height, with finishes you can change. It is a sample layout, not this residence's own tour.</p>
+      </div>
+      <a class="btn tour" href="${tourLink(p)}">Walk this sample layout in 3D</a>
+    </div>
     <div class="fact-row">
       <div class="fact"><small>Sample price</small><b>${price(p.price)}</b></div>
       <div class="fact"><small>Configuration</small><b>${p.bhk} BHK</b></div>
