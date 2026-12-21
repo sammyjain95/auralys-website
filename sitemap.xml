@@ -6,7 +6,7 @@
 
   <!--
     sitemap.xml for auralys.ai
-    Last updated : 2026-11-22
+    Last updated : 2026-12-21
     Positioning  : AI consulting practice ("AI that delivers business outcomes"),
                    not a SaaS product site. Homepage, FAQ, Insights and Contact
                    were fully rewritten on 2026-09-24; their lastmod reflects that.
@@ -23,7 +23,7 @@
   <!-- Homepage, consulting-led landing page and brand entry point -->
   <url>
     <loc>https://auralys.ai/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -48,7 +48,7 @@
        Update lastmod whenever a new article is published. -->
   <url>
     <loc>https://auralys.ai/insights.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
