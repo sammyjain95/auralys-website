@@ -9,15 +9,17 @@
    ========================================================================== */
 
 :root {
-    --gold:        #9a7b1e;   /* quiet gold: labels, rules, small accents */
-    --gold-strong: #b9903f;   /* warm gold: hover states, highlights */
+    --gold:        #9a7b1e;   /* quiet gold: rules, borders, decorative fills (not text) */
+    --gold-ink:    #755a12;   /* gold text on light surfaces: 6.1:1 on paper, 5.2:1 on gold-faint */
+    --gold-on-dark:#d8b45c;   /* gold text on dark ink bands: 9.0:1 on --dark */
+    --gold-strong: #b9903f;   /* warm gold: fills behind dark text, hovers: 6.0:1 with --dark */
     --gold-faint:  #efe6c8;   /* pale gold wash for chips and highlights */
     --bg:          #faf7f1;   /* warm paper page background */
     --bg-raised:   #f3ede2;   /* raised warm surface */
     --bg-surface:  #ffffff;   /* card surface */
     --text:        #1c1710;   /* ink */
-    --text-mid:    #6f6455;   /* secondary text */
-    --text-low:    #9a8f7d;   /* tertiary text */
+    --text-mid:    #5f5548;   /* secondary text: 6.8:1 on paper, 6.3:1 on raised */
+    --text-low:    #6b6052;   /* tertiary text: 5.7:1 on paper, 5.3:1 on raised */
     --border:      #e4d9c2;   /* hairlines */
     --border-gold: #c9b896;   /* stronger hairline, gold tinted */
     --dark:        #1c1710;   /* dark band (CTA) */
@@ -36,7 +38,7 @@ body {
     overflow-x: hidden;
 }
 h1, h2, h3, .serif { font-family: 'Libre Baskerville', serif; }
-a { color: var(--gold); }
+a { color: var(--gold-ink); }
 img { max-width: 100%; }
 ::selection { background: var(--gold-faint); color: var(--text); }
 
@@ -54,7 +56,7 @@ nav {
 .nav-logo img { border-radius: 50%; }
 .nav-links { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
 .nav-links a { color: var(--text-mid) !important; text-decoration: none; font-size: 15px; font-weight: 500; }
-.nav-links a:hover, .nav-links a:focus-visible { color: var(--gold) !important; }
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--gold-ink) !important; }
 .nav-cta { background: var(--dark) !important; color: var(--on-dark) !important; }
 .nav-cta:hover { background: var(--gold-strong) !important; color: var(--dark) !important; }
 .nav-dropdown .dropdown-menu { background: var(--bg-surface) !important; border: 1px solid var(--border) !important; box-shadow: 0 12px 32px rgba(28, 23, 16, 0.12); }
@@ -72,12 +74,12 @@ nav {
     color: var(--text) !important;
     background: transparent !important;
 }
-.btn-ghost:hover { border-color: var(--gold) !important; color: var(--gold) !important; }
+.btn-ghost:hover { border-color: var(--gold) !important; color: var(--gold-ink) !important; }
 
 /* ---------- Section labels, headings ---------- */
-.section-label { color: var(--gold) !important; }
+.section-label { color: var(--gold-ink) !important; }
 .section-label::before, .section-label::after { background: var(--gold); }
-.hero-kicker { color: var(--gold) !important; }
+.hero-kicker { color: var(--gold-ink) !important; }
 .hero-sub { color: var(--text-mid) !important; }
 
 /* ---------- Cards and surfaces ---------- */
@@ -87,10 +89,10 @@ nav {
     box-shadow: 0 2px 12px rgba(28, 23, 16, 0.05);
 }
 .consult-card:hover, .insight-card:hover { border-color: var(--border-gold) !important; box-shadow: 0 8px 28px rgba(28, 23, 16, 0.09); }
-.service-num, .step-num { color: var(--gold) !important; }
+.service-num, .step-num { color: var(--gold-ink) !important; }
 .insight-tag, .tag, .flag {
     background: var(--gold-faint) !important;
-    color: var(--gold) !important;
+    color: var(--gold-ink) !important;
     border: 1px solid var(--border-gold);
 }
 .insight-meta, .consult-row-desc, .metric-lbl { color: var(--text-mid) !important; }
@@ -104,6 +106,12 @@ nav {
 .cta-band, .cta-block {
     background: var(--dark) !important;
     color: var(--on-dark) !important;
+    /* Inside dark bands, flip every text token to its light-on-dark value
+       so gold text, muted text and default ink stay readable. */
+    --gold-ink: var(--gold-on-dark);
+    --text: var(--on-dark);
+    --text-mid: #cfc4ae;
+    --text-low: #cfc4ae;
 }
 .cta-band h2, .cta-block h2, .cta-band h3, .cta-block h3 { color: var(--on-dark) !important; }
 .cta-band p, .cta-block p { color: #cfc4ae !important; }
@@ -114,7 +122,7 @@ nav {
 .faq-item { border-radius: var(--radius); }
 .q-text { color: var(--text) !important; }
 .a-body, .faq-answer { color: var(--text-mid) !important; }
-.q-toggle { color: var(--gold) !important; }
+.q-toggle { color: var(--gold-ink) !important; }
 
 /* ---------- Forms ---------- */
 .form-group label { color: var(--text) !important; }
@@ -131,15 +139,15 @@ nav {
 
 /* ---------- Trust strip, marquee, ticks ---------- */
 .trust-item, .marquee-item { color: var(--text-mid) !important; }
-.tick { color: var(--gold) !important; }
+.tick { color: var(--gold-ink) !important; }
 .trust-strip-desc { color: var(--text-mid) !important; }
-.trust-strip-desc a { color: var(--gold) !important; }
+.trust-strip-desc a { color: var(--gold-ink) !important; }
 
 /* ---------- Footer ---------- */
 footer { background: var(--bg-raised) !important; border-top: 1px solid var(--border) !important; }
 footer p, footer li, footer a { color: var(--text-mid) !important; }
 footer h4 { color: var(--text) !important; }
-footer a:hover { color: var(--gold) !important; }
+footer a:hover { color: var(--gold-ink) !important; }
 .footer-bottom { border-top: 1px solid var(--border) !important; color: var(--text-low) !important; }
 .footer-logo { color: var(--text) !important; }
 
@@ -228,13 +236,13 @@ hr { border-color: var(--border) !important; }
     align-items: center;
     min-height: 44px;
 }
-.mobile-menu a:hover { color: var(--gold); }
+.mobile-menu a:hover { color: var(--gold-ink); }
 .mobile-menu .m-cta {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--gold);
-    color: var(--text);
+    background: var(--gold-strong);
+    color: var(--dark);
     border: none;
     padding: 16px 28px;
     border-radius: 6px;

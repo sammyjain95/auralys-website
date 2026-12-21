@@ -62,7 +62,7 @@
         .nav-logo span {
             font-family: 'Figtree', sans-serif;
             font-weight: 700; font-size: 16px; letter-spacing: 3px;
-            text-transform: uppercase; color: var(--gold);
+            text-transform: uppercase; color: var(--gold-ink);
         }
 
         /* Desktop nav links */
@@ -193,7 +193,7 @@
         .counter-num {
             font-family: 'Libre Baskerville', serif;
             font-size: clamp(48px, 10vw, 96px);
-            font-weight: 700; color: var(--gold);
+            font-weight: 700; color: var(--gold-ink);
             line-height: 1; opacity: 0.18; letter-spacing: -3px;
         }
 
@@ -201,7 +201,7 @@
 
         .hero-kicker {
             font-size: 11px; font-weight: 600; letter-spacing: 3.5px;
-            text-transform: uppercase; color: var(--gold); margin-bottom: 24px;
+            text-transform: uppercase; color: var(--gold-ink); margin-bottom: 24px;
             display: flex; align-items: center; gap: 12px;
             opacity: 0; animation: fadeSlideIn 0.8s ease-out 0.2s forwards;
         }
@@ -214,7 +214,7 @@
             letter-spacing: -2px;
             opacity: 0; animation: fadeSlideIn 0.8s ease-out 0.35s forwards;
         }
-        .hero h1 em { font-style: italic; color: var(--gold); }
+        .hero h1 em { font-style: italic; color: var(--gold-ink); }
 
         .hero-sub {
             font-size: clamp(14px, 2vw, 18px); color: var(--text-mid);
@@ -285,7 +285,7 @@
         .section-label {
             font-size: 11px; font-weight: 600;
             letter-spacing: 3px; text-transform: uppercase;
-            color: var(--gold); margin-bottom: 20px;
+            color: var(--gold-ink); margin-bottom: 20px;
             display: flex; align-items: center; gap: 12px;
         }
         .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
@@ -338,7 +338,7 @@
             z-index: 10; width: 44px; height: 44px; border-radius: 50%;
             background: rgba(28, 23, 16, 0.75);
             border: 1px solid var(--border-gold);
-            color: var(--gold); font-size: 16px;
+            color: var(--gold-on-dark); font-size: 16px;
             display: flex; align-items: center; justify-content: center;
             cursor: pointer; transition: background 0.2s, transform 0.2s;
             backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
@@ -361,7 +361,7 @@
             padding: 3px 11px; border-radius: 20px;
             border: 1px solid var(--border-gold);
             font-size: 10px; font-weight: 600;
-            color: var(--gold); letter-spacing: 0.5px;
+            color: var(--gold-ink); letter-spacing: 0.5px;
             background: oklch(72% 0.12 82 / 0.06);
         }
         .feat-tag.live {
@@ -388,10 +388,10 @@
             font-size: 13px; color: var(--text-mid);
             display: flex; align-items: flex-start; gap: 10px; line-height: 1.5;
         }
-        .feat-deliverables li::before { content: '→'; color: var(--gold); font-size: 11px; margin-top: 2px; flex-shrink: 0; }
+        .feat-deliverables li::before { content: '→'; color: var(--gold-ink); font-size: 11px; margin-top: 2px; flex-shrink: 0; }
         .feat-link {
             display: inline-flex; align-items: center; gap: 8px;
-            font-size: 13px; font-weight: 600; color: var(--gold);
+            font-size: 13px; font-weight: 600; color: var(--gold-ink);
             text-decoration: none; letter-spacing: 0.5px;
             padding: 14px 0;
             border-top: 1px solid var(--border);
@@ -415,7 +415,7 @@
             font-size: clamp(28px, 3.5vw, 48px);
             font-weight: 700; line-height: 1.1; letter-spacing: -1px;
         }
-        .grid-header h2 em { font-style: italic; color: var(--gold); }
+        .grid-header h2 em { font-style: italic; color: var(--gold-ink); }
 
         .filter-row { display: flex; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
         .filter-pill {
@@ -431,8 +431,8 @@
         }
         .filter-pill:hover { border-color: var(--border-gold); color: var(--text-mid); }
         .filter-pill.active {
-            background: var(--gold); border-color: var(--gold);
-            color: var(--text); font-weight: 600;
+            background: var(--gold-strong); border-color: var(--gold);
+            color: var(--dark); font-weight: 600;
         }
 
         .project-grid {
@@ -539,7 +539,7 @@
         /* Card body */
         .pc-body { padding: clamp(18px, 3vw, 24px) clamp(20px, 3vw, 28px); display: flex; flex-direction: column; gap: 10px; flex: 1; }
         .pc-tags { display: flex; gap: 6px; flex-wrap: wrap; }
-        .pc-tag { padding: 2px 9px; border-radius: 20px; border: 1px solid var(--border-gold); font-size: 9px; font-weight: 600; color: var(--gold); letter-spacing: 0.5px; background: oklch(72% 0.12 82 / 0.06); }
+        .pc-tag { padding: 2px 9px; border-radius: 20px; border: 1px solid var(--border-gold); font-size: 9px; font-weight: 600; color: var(--gold-ink); letter-spacing: 0.5px; background: oklch(72% 0.12 82 / 0.06); }
         .pc-tag.region { border-color: var(--border); color: var(--text-low); background: transparent; }
         .pc-tag.live-tag { background: oklch(65% 0.18 145 / 0.08); border-color: oklch(65% 0.18 145 / 0.35); color: var(--green); display: flex; align-items: center; gap: 4px; }
         .pc-tag.live-tag::before { content: ''; display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
@@ -547,7 +547,7 @@
         .pc-desc { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
         .pc-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
         .pc-client { font-size: 11px; color: var(--text-low); letter-spacing: 0.5px; }
-        .pc-arrow { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-gold); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 13px; transition: transform 0.25s; flex-shrink: 0; }
+        .pc-arrow { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-gold); display: flex; align-items: center; justify-content: center; color: var(--gold-ink); font-size: 13px; transition: transform 0.25s; flex-shrink: 0; }
 
         /* ── PROCESS ── */
         .process-section {
@@ -558,12 +558,12 @@
         .process-inner { display: grid; grid-template-columns: 340px 1fr; gap: clamp(40px, 6vw, 100px); align-items: start; }
         .process-copy { position: sticky; top: 96px; }
         .process-h { font-family: 'Libre Baskerville', serif; font-size: clamp(28px, 3.5vw, 46px); font-weight: 700; line-height: 1.1; letter-spacing: -1px; margin-top: 20px; margin-bottom: 16px; }
-        .process-h em { font-style: italic; color: var(--gold); }
+        .process-h em { font-style: italic; color: var(--gold-ink); }
         .process-p { font-size: 15px; color: var(--text-mid); line-height: 1.75; font-weight: 300; }
         .process-steps { display: flex; flex-direction: column; gap: 0; }
         .p-step { display: flex; align-items: flex-start; gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--border); }
         .p-step:first-child { border-top: 1px solid var(--border); }
-        .p-num { font-family: 'Libre Baskerville', serif; font-size: 13px; font-weight: 700; color: var(--gold); width: 28px; flex-shrink: 0; padding-top: 3px; }
+        .p-num { font-family: 'Libre Baskerville', serif; font-size: 13px; font-weight: 700; color: var(--gold-ink); width: 28px; flex-shrink: 0; padding-top: 3px; }
         .p-body { flex: 1; }
         .p-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
         .p-desc { font-size: 14px; color: var(--text-mid); line-height: 1.7; }
@@ -581,7 +581,7 @@
             pointer-events: none;
         }
         .cta-h { font-family: 'Libre Baskerville', serif; font-size: clamp(32px, 5vw, 62px); font-weight: 700; line-height: 1.1; letter-spacing: -1.5px; max-width: 720px; margin: 0 auto 18px; }
-        .cta-h em { font-style: italic; color: var(--gold); }
+        .cta-h em { font-style: italic; color: var(--gold-ink); }
         .cta-p { font-size: clamp(15px, 2vw, 17px); color: var(--text-mid); max-width: 460px; margin: 0 auto 40px; font-weight: 300; line-height: 1.7; }
         .cta-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
         .cta-actions .btn-primary { padding: 15px 32px; font-size: 15px; box-shadow: 0 4px 24px oklch(72% 0.12 82 / 0.3); }
@@ -593,7 +593,7 @@
         .footer-brand { display: flex; flex-direction: column; gap: 16px; }
         .footer-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
         .footer-logo img { height: 30px; }
-        .footer-logo span { font-weight: 700; font-size: 15px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+        .footer-logo span { font-weight: 700; font-size: 15px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-ink); }
         .footer-brand p { font-size: 14px; color: var(--text-low); line-height: 1.75; max-width: 320px; }
         .footer-col h4 { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 18px; }
         .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
@@ -818,7 +818,7 @@
 
     <div class="featured-project reveal">
         <div style="display:flex;flex-direction:column;justify-content:center;gap:14px;background:var(--bg-raised);border:1px solid color-mix(in srgb, var(--gold) 25%, transparent);border-radius:18px;padding:48px 40px;min-height:320px;">
-            <div style="font-family:'Libre Baskerville',serif;font-size:clamp(44px,6vw,72px);line-height:1;color:var(--gold);">R300M+</div>
+            <div style="font-family:'Libre Baskerville',serif;font-size:clamp(44px,6vw,72px);line-height:1;color:var(--gold-ink);">R300M+</div>
             <div style="font-size:17px;color:var(--text);">planned program scale, per year</div>
             <div style="font-size:14px;color:var(--text-mid);">Three-year horizon &middot; Public sector &middot; South Africa</div>
             <div style="font-size:13px;color:var(--text-low);font-style:italic;">Client anonymized under NDA</div>
