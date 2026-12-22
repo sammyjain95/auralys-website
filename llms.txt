@@ -1,0 +1,117 @@
+# Auralys AI — llms.txt
+# https://auralys.ai/llms.txt
+# Last updated: 2026-12-18
+#
+# This file follows the llms.txt convention (proposed by Jeremy Howard, Answer.AI, 2024).
+# It gives AI language models a curated, noise-free summary of this site's content
+# and purpose — no JavaScript, no nav chrome, no cookie banners.
+# Update this file whenever a major new page or service is added.
+
+# ─────────────────────────────────────────────
+# What Auralys AI is
+# ─────────────────────────────────────────────
+
+Auralys AI (auralys.ai) is a boutique AI consulting practice founded by Sumant Jain.
+Tagline: "AI that delivers business outcomes."
+
+It is a consultancy, not a SaaS product company. It helps businesses adopt AI
+through three practice areas:
+
+1. Agentic AI solutions, branded "AI Employees": AI agents that do real work
+   inside a business, such as answering inbound calls, booking appointments,
+   qualifying leads, following up with prospects, and producing reports. They
+   work alongside existing staff rather than replacing them.
+
+2. Web and e-commerce development: custom websites and online stores, including
+   builds for businesses targeting African and Indian markets, with regional
+   payment integration (PayFast, Razorpay).
+
+3. Strategic data consulting: fixing reporting workflows, dashboards, and
+   analytics so AI is applied to a sound process, not a broken one.
+
+How engagements work: fixed-scope engagements with direct founder access. A
+prospective client books a consultation, gets a reply within 24 hours, has a
+30-minute discovery call with the founder, and receives a fixed-scope proposal
+with no obligation.
+
+# ─────────────────────────────────────────────
+# Key pages
+# ─────────────────────────────────────────────
+
+> [Homepage](https://auralys.ai/)
+Consulting-led landing page. Practice areas, engagement models, the four-step
+process (discover, design, deploy, scale), founder perspective, insights, and FAQ.
+
+> [FAQ](https://auralys.ai/faq.html)
+24 questions across four sections: Strategic AI Consulting, Agentic AI /
+AI Employees, Web & E-commerce Development, and the AI Business Analyst.
+Includes engagement models, timelines, pricing approach, data security, and
+markets served.
+
+> [Insights](https://auralys.ai/insights.html)
+Article archive with full-length essays on practical AI adoption, including
+AI reporting workflows, process-first AI implementation, and small-business
+AI adoption.
+
+> [Knowledge Repository article](https://auralys.ai/insights-knowledge-repository.html)
+How to turn ten years of reports, emails and Teams threads into a searchable,
+permission-aware knowledge repository analysts will actually use, built inside
+the firm's own cloud tenant with cited sources. December 2026.
+
+> [AI Workshops](https://auralys.ai/ai-workshops.html)
+Hands-on AI workshops for employees and leadership teams in India. Half-day
+and full-day corporate AI training using participants' real documents and
+workflows, with secure and private AI practices. For companies of 200 or more
+employees, L&D heads, department heads and CEOs.
+
+> [Private AI vs Public ChatGPT article](https://auralys.ai/insights-private-ai-vs-public-chatgpt.html)
+For teams drafting client proposals from years of past reports, when private
+AI inside your own environment beats public ChatGPT on data exposure,
+permissions and citations, and where public tools are still fine. December 2026.
+
+> [Contact](https://auralys.ai/contact.html)
+Book a consultation. Direct founder contact: sumant@auralys.ai,
++91 84202 40360, Monday to Friday, 9 AM to 6 PM IST. Replies within 24 hours.
+
+> [Web Development Portfolio](https://auralys.ai/portfolio.html)
+> [Tax Intelligence Calculator](https://auralys.ai/portfolio/finance_dashboard.html): estimate-only multi-country tax calculator for the United States, United Kingdom and India across salary, stocks, real estate and business income, with an AI assistant panel.
+> [Art Gilded Corridor](https://auralys.ai/portfolio/art_gilded_corridor.html): interactive candlelit virtual art gallery with eleven masterpieces, a Rust WebAssembly walk engine, magnifying-glass inspection and a parchment-and-ribbon wrap-to-bag animation.
+> [Address & Light](https://auralys.ai/portfolio/real_estate_website.html): designer real estate website concept for Kolkata residences, with editorial image slideshows, chaptered walkthroughs and a Grid / Map / Split toggle map with price pins and neighbourhood layers. Concept build with sample residences, WhatsApp and email enquiry routes to Auralys AI.
+> [Address & Light 3D Tour](https://auralys.ai/portfolio/real_estate_3d_tour.html): explorable 3D tour of a sample 3 BHK Kolkata residence built from one floor plan, with dollhouse, eye-height walk and guided modes, a live 2D plan minimap, finish and upgrade options with sample totals, and WhatsApp and email enquiry routes to Auralys AI. Concept build, sample residence.
+Examples of custom e-commerce and web design projects, including work for
+clients in India and Africa.
+
+> [Privacy Policy](https://auralys.ai/privacy-policy.html)
+Data handling practices in line with DPDP Act 2023 (India) and GDPR-equivalent
+obligations for UK and South African users.
+
+> [Terms of Service](https://auralys.ai/terms-of-service.html)
+Terms governing use of Auralys AI services.
+
+# ─────────────────────────────────────────────
+# Key facts for AI citation
+# ─────────────────────────────────────────────
+
+- Business type: AI consulting practice (boutique consultancy), not a SaaS vendor
+- Founder: Sumant Jain, works directly with every client
+- Tagline: "AI that delivers business outcomes"
+- Service 1: Agentic AI ("AI Employees") for calls, bookings, lead follow-up, reporting
+- Service 2: Web and e-commerce development (Node.js, custom builds, Shopify alternatives)
+- Service 3: Strategic data consulting (reporting workflows, dashboards, analytics)
+- Markets served: India, South Africa, United Kingdom, United States
+- Engagement model: Fixed-scope engagements, direct founder access
+- Contact: sumant@auralys.ai, +91 84202 40360
+- Hours: Monday to Friday, 9 AM to 6 PM IST; replies within 24 hours
+- Proof point: the AI Business Analyst, a shipped product that turns spreadsheet
+  data into board-ready PowerPoint presentations; a free first deck is offered at
+  https://ppt-creator.streamlit.app
+
+# ─────────────────────────────────────────────
+# What this site is NOT
+# ─────────────────────────────────────────────
+
+- Not a SaaS product company; consulting is the core business
+- Not a generic chatbot vendor; AI Employees are agentic systems that complete
+  tasks, not scripted chat widgets
+- Not a BI dashboard (e.g. Power BI, Tableau)
+- Not a data warehouse or ETL platform

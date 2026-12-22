@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#faf7f1"/>
+<rect x="18" y="18" width="1564" height="864" fill="none" stroke="#a98a4f" stroke-width="2.5"/>
+<text x="70" y="92" font-family="Noto Sans" font-size="46" font-weight="bold" fill="#16324f">Permission-aware retrieval</text>
+<text x="72" y="136" font-family="Noto Sans" font-size="25" fill="#4a5a68">The search itself respects the permission, not a filter afterwards</text>
+<rect x="92" y="280" width="322" height="400" rx="18" fill="#ffffff" stroke="#4a5a68" stroke-width="2"/>
+<circle cx="253" cy="392" r="54" fill="#16324f"/>
+<g transform="translate(253,392)" stroke="#f0e6cf" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-15" r="11"/><path d="M -22 30 a 22 18 0 0 1 44 0"/></g>
+<text x="253" y="512" text-anchor="middle" font-family="Noto Sans" font-size="29" font-weight="bold" fill="#1c2b3a">Analyst asks</text>
+<text x="253" y="562" text-anchor="middle" font-family="Noto Sans" font-size="23" fill="#4a5a68">A question in</text>
+<text x="253" y="594" text-anchor="middle" font-family="Noto Sans" font-size="23" fill="#4a5a68">plain language</text>
+<path d="M 422 480 L 454 480 M 438 471 L 454 480 L 438 489" fill="none" stroke="#16324f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="462" y="280" width="322" height="400" rx="18" fill="#ffffff" stroke="#4a5a68" stroke-width="2"/>
+<circle cx="623" cy="392" r="54" fill="#2f7d6d"/>
+<g transform="translate(623,392)" stroke="#f0e6cf" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="-20" y="-2" width="40" height="32" rx="5"/><path d="M -12 -2 L -12 -14 a 12 12 0 0 1 24 0 L 12 -2"/><circle cx="0" cy="14" r="4" fill="#f0e6cf"/></g>
+<text x="623" y="512" text-anchor="middle" font-family="Noto Sans" font-size="29" font-weight="bold" fill="#1c2b3a">Permission check</text>
+<text x="623" y="562" text-anchor="middle" font-family="Noto Sans" font-size="23" fill="#4a5a68">At query time:</text>
+<text x="623" y="594" text-anchor="middle" font-family="Noto Sans" font-size="23" fill="#4a5a68">what may this</text>
+<text x="623" y="626" text-anchor="middle" font-family="Noto Sans" font-size="23" fill="#4a5a68">person see?</text>
+<path d="M 792 480 L 824 480 M 808 471 L 824 480 L 808 489" fill="none" stroke="#16324f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="832" y="280" width="322" height="400" rx="18" fill="#ffffff" stroke="#4a5a68" stroke-width="2"/>
+<circle cx="993" cy="392" r="54" fill="#16324f"/>
+<g transform="translate(993,392)" stroke="#f0e6cf" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="-6" cy="-6" r="19"/><path d="M 8 8 L 28 28"/></g>
+<text x="993" y="512" text-anchor="middle" font-family="Noto Sans" font-size="29" font-weight="bold" fill="#1c2b3a">Bounded search</text>
+<text x="993" y="562" text-anchor="middle" font-family="Noto Sans" font-size="23" fill="#4a5a68">Only documents</text>
+<text x="993" y="594" text-anchor="middle" font-family="Noto Sans" font-size="23" fill="#4a5a68">inside that</text>
+<text x="993" y="626" text-anchor="middle" font-family="Noto Sans" font-size="23" fill="#4a5a68">boundary</text>
+<path d="M 1162 480 L 1194 480 M 1178 471 L 1194 480 L 1178 489" fill="none" stroke="#16324f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1202" y="280" width="322" height="400" rx="18" fill="#ffffff" stroke="#4a5a68" stroke-width="2"/>
+<circle cx="1363" cy="392" r="54" fill="#2f7d6d"/>
+<g transform="translate(1363,392)" stroke="#f0e6cf" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M -20 -30 L 9 -30 L 23 -16 L 23 30 L -20 30 Z"/><path d="M 9 -30 L 9 -16 L 23 -16"/><path d="M -10 -3 L 13 -3 M -10 9 L 13 9 M -10 21 L 3 21"/></g>
+<text x="1363" y="512" text-anchor="middle" font-family="Noto Sans" font-size="29" font-weight="bold" fill="#1c2b3a">Cited answer</text>
+<text x="1363" y="562" text-anchor="middle" font-family="Noto Sans" font-size="23" fill="#4a5a68">Sources linked.</text>
+<text x="1363" y="594" text-anchor="middle" font-family="Noto Sans" font-size="23" fill="#4a5a68">Verify in</text>
+<text x="1363" y="626" text-anchor="middle" font-family="Noto Sans" font-size="23" fill="#4a5a68">moments</text>
+<text x="800" y="792" text-anchor="middle" font-family="Noto Sans" font-size="26" font-weight="bold" fill="#16324f">A junior analyst never sees a partner-only file.</text>
+</svg>
