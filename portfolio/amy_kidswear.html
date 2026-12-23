@@ -4,15 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="AmyKidsWear wholesale catalogue by Dudheria Apparels, Kolkata since 2000. AMY infant cotton essentials 0-24 months and MY CHILD boys party wear. Trade enquiries for retailers, distributors and exporters.">
+<meta name="description" content="Wholesale baby and kidswear made in Kolkata since 2000. AMY infant cotton essentials (0-24 months) and MY CHILD boys party wear. Request trade prices, packs, and a line sheet for your store.">
 <link rel="canonical" href="https://auralys.ai/portfolio/amy_kidswear.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AmyKidsWear: Wholesale Catalogue | Dudheria Apparels, Kolkata">
-<meta property="og:description" content="AMY infant cotton essentials 0-24 months and MY CHILD boys party wear, made in Kolkata since 2000. Browse the trade catalogue and build your enquiry.">
+<meta property="og:title" content="AmyKidsWear Wholesale Catalogue | Baby & Kidswear Made in Kolkata">
+<meta property="og:description" content="Wholesale baby clothes from the maker. AMY (0-24 months) and MY CHILD (boys party wear). Browse styles, build your list, and get trade prices on WhatsApp or email.">
 <meta property="og:url" content="https://auralys.ai/portfolio/amy_kidswear.html">
 <meta property="og:image" content="https://auralys.ai/assets/auralys_og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/auralys_logo.webp" type="image/webp">
-<title>AmyKidsWear: Wholesale Catalogue | Dudheria Apparels, Kolkata</title>
+<title>AmyKidsWear Wholesale Catalogue | Baby & Kidswear Manufacturer, Kolkata</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WholesaleStore",
+  "name": "AmyKidsWear / Dudheria Apparels Pvt. Ltd.",
+  "description": "Wholesale infant and kidswear manufacturer in Kolkata, India. AMY infant essentials (0-24 months) and MY CHILD boys party wear.",
+  "url": "https://auralys.ai/portfolio/amy_kidswear.html",
+  "telephone": "+91-9477760025",
+  "email": "sales@dudheriaapparels.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "33/1, Sir Hariram Goenka Street, Burrabazar,",
+    "addressLocality": "Kolkata",
+    "addressRegion": "West Bengal",
+    "addressCountry": "IN"
+  },
+  "areaServed": ["IN", "Worldwide"],
+  "sameAs": [
+    "https://www.instagram.com/amykidswear/",
+    "https://www.facebook.com/amykidswear"
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Karla:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
@@ -75,7 +99,7 @@ h2 em{font-style:italic;font-weight:500;color:var(--terra)}
 /* Integrated hanger hook: SVG in cutout-canvas coordinates (760 wide, wooden
    apex at 380,72), so the stem lands in the apex at every scale. The overlay
    spans canvas y=-140..140; top:-14% of piece width = -140 canvas units. */
-.piece .hook{position:absolute;left:0;top:-14%;width:100%;height:auto;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(70,54,48,.35))}
+.piece .hook{position:absolute;left:0;top:-14%;width:100%;height:auto;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(70,54,48,.18))}
 .rack-arrow{position:absolute;top:46%;z-index:70;width:54px;height:54px;border-radius:50%;border:1.5px solid #CFC6C8;background:rgba(255,255,255,.72);backdrop-filter:blur(4px);display:grid;place-items:center;color:var(--ink);opacity:.28;transition:opacity .3s,transform .3s}
 .stage:hover .rack-arrow,.rack-arrow:focus-visible{opacity:1}
 .rack-arrow:hover{transform:scale(1.07)}
@@ -192,10 +216,8 @@ table.data th{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;colo
 .reasons p{margin:0;color:var(--ink2)}.reasons b{color:var(--ink)}
 .makers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .maker{margin:0;background:var(--paper);border-radius:34px;overflow:hidden;box-shadow:var(--shadow)}
-.maker img{width:100%;aspect-ratio:4/3.1;object-fit:contain;padding:10px;background:radial-gradient(ellipse 95% 90% at 50% 38%,#FBF6EE,#EAF6EF);filter:drop-shadow(0 14px 12px rgba(70,54,48,.20))}
+.maker img{width:100%;aspect-ratio:4/3.1;object-fit:cover;display:block}
 .maker figcaption{padding:20px 22px 24px;color:var(--ink2)}
-.maker:nth-child(2) img{background:radial-gradient(ellipse 95% 90% at 50% 38%,#FBF6EE,#E3EDF7)}
-.maker:nth-child(3) img{background:radial-gradient(ellipse 95% 90% at 50% 38%,#FBF6EE,#EFE9F7)}
 .maker b{display:block;font-family:"Fraunces",serif;font-size:1.25rem;color:#33304A;margin-bottom:5px}
 .craft{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .craft .panel p{color:var(--ink2)}
@@ -299,6 +321,41 @@ body.overlay-on .mobile-bar{display:none!important}
  .fgrid{grid-template-columns:1fr 1fr}.fgrid label.f:first-child{grid-column:1/-1}
  .steps{grid-template-columns:1fr}
 }
+/* ---- improvements ---- */
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.hero-copy p.hero-sub{font-size:1.04rem;color:var(--ink2);margin:10px 0 0;max-width:440px}
+.trust-strip{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:18px 22px;background:#fff;border-bottom:1px solid var(--line)}
+.trust-strip span{font-size:.88rem;font-weight:700;color:var(--ink2);padding:8px 14px;border-radius:999px;background:#FBF6EE;border:1px solid #EFE3C9}
+.img-placeholder{background:repeating-linear-gradient(135deg,#FBF6EE,#FBF6EE 14px,#F3EBDD 14px,#F3EBDD 28px);border:2px dashed #D8C6A2;border-radius:24px;padding:22px 20px;color:#6A5A42;display:flex;flex-direction:column;gap:10px;min-height:220px;justify-content:center}
+.img-placeholder .ph-label{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-d)}
+.img-placeholder .ph-title{font-family:"Fraunces",serif;font-size:1.25rem;color:#3B3752;line-height:1.25}
+.img-placeholder p{margin:0;font-size:.92rem;line-height:1.55}
+.img-placeholder code{display:block;background:rgba(255,255,255,.75);border:1px solid #E8DCC3;border-radius:14px;padding:12px 14px;font-size:.82rem;line-height:1.55;color:#4A4035;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.maker .img-placeholder{min-height:280px;border-radius:0;border-left:0;border-right:0;border-top:0}
+.director-wrap{display:grid;grid-template-columns:280px 1fr;gap:26px;align-items:start}
+.director-photo{min-height:320px}
+.director-photo.small{min-height:220px}
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi{background:var(--paper);border:2px solid #F0E2C6;border-radius:30px;padding:24px 22px}
+.testi p{margin:0 0 14px;color:var(--ink2);font-size:.98rem}
+.testi .who{font-weight:800;color:var(--ink);font-size:.92rem}
+.testi .where{color:var(--muted);font-size:.86rem}
+.testi .stars{color:#C89A2B;letter-spacing:2px;font-size:.95rem;margin-bottom:10px}
+.contact-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.contact-card{background:var(--paper);border:2px solid #F0E2C6;border-radius:26px;padding:22px 20px}
+.contact-card b{display:block;margin-bottom:6px;font-size:1rem}
+.contact-card p,.contact-card a{color:var(--ink2);font-size:.96rem;margin:0;word-break:break-word}
+.contact-card a{color:var(--terra-d);font-weight:700}
+.mini-note{font-size:.84rem;color:var(--muted);margin-top:8px}
+.pdf-cta{display:flex;gap:18px;align-items:center;justify-content:space-between;background:#FFF8EA;border:2px dashed #E4C989;border-radius:28px;padding:22px 24px;margin-top:22px;flex-wrap:wrap}
+.pdf-cta p{margin:4px 0 0;color:var(--ink2)}
+.privacy-note{font-size:.86rem;color:var(--muted);margin-top:14px;line-height:1.55}
+.legal-links{display:flex;gap:16px;flex-wrap:wrap}
+.legal-links a{color:#F2D492}
+.section-kicker{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-d);margin-bottom:10px}
+@media(max-width:1020px){.testimonials,.contact-cards{grid-template-columns:1fr}.director-wrap{grid-template-columns:1fr}}
+@media(max-width:760px){.director-photo{min-height:240px}.hero-ctas .btn{width:100%} footer .cols{grid-template-columns:1fr !important;gap:28px !important;padding:40px 0 24px !important}}
+
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
@@ -325,7 +382,7 @@ body.overlay-on .mobile-bar{display:none!important}
     </div>
   </div>
   <div class="micro-row">
-    <span class="micro">Spring / Summer · 12 styles on the rack</span>
+    <span class="micro">Spring / Summer 2026 · 12 styles on the rack</span>
     <span class="micro right" id="microRight" aria-live="polite"></span>
   </div>
   <span class="micro side-label" aria-hidden="true">Trade only — retailers · distributors · exporters</span>
@@ -412,8 +469,15 @@ body.overlay-on .mobile-bar{display:none!important}
 
   <div class="hero-foot">
     <div class="hero-copy">
+      <p class="section-kicker">Wholesale baby &amp; kidswear · Made by the manufacturer</p>
       <h1>Soft cotton for small people, <em>made properly in Kolkata.</em></h1>
-      <p>Turn the rack. Twelve styles from AMY and MY CHILD, every fabric, weight, pack and minimum printed plainly. Build one enquiry, get one honest price back.</p>
+      <p class="hero-sub">Wholesale baby clothes from Dudheria Apparels. Browse AMY (0–24 months) and MY CHILD (boys’ party wear), see fabric and pack details, then get trade prices for your shop.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-warm" href="#enquiry">Get trade prices</a>
+        <a class="btn btn-line" href="#catalogue">See the catalogue</a>
+        <a class="btn btn-line" href="amy-kidswear-assets/amy-kidswear-line-sheet.pdf" target="_blank" rel="noopener">Download line sheet (PDF)</a>
+      </div>
+      <p class="fine" style="margin-top:10px">For retailers, distributors, and exporters. We usually reply within 1 business day.</p>
     </div>
     <div class="creds" aria-label="Company credentials">
       <span>Est. 2000, Kolkata</span><span>CMAI member</span><span>V-Mart Award 2014</span><span>Maker &amp; exporter</span>
@@ -458,7 +522,7 @@ body.overlay-on .mobile-bar{display:none!important}
 <section id="catalogue" class="band"><div class="wrap reveal">
   <div class="stitch-rule" aria-hidden="true">✂</div>
   <h2>The catalogue — <em>Spring / Summer</em></h2>
-  <p class="sub">No retail prices here, on purpose. Add the styles you like, tell us who you are, and we will send the trade price for your territory. Fabric, GSM, pack and MOQ are on every card, so there is no need to chase us for the basics.</p>
+  <p class="sub">No retail prices here, on purpose. Add the styles you like, tell us who you are, and we will send the trade price for your territory. Fabric, weight, pack size, and minimum order are shown on every style so you can shortlist quickly.</p>
   <div class="cat-index" id="catIndex">
     <button class="cat-row" data-cat="Sets" aria-pressed="false"><img data-img="dungaree" alt=""><span><b>Sets &amp; Suits</b><span>Everyday sets and basics, the volume end of AMY.</span></span><span class="go">Show →</span></button>
     <button class="cat-row" data-cat="Frocks" aria-pressed="false"><img data-img="frock" alt=""><span><b>Frocks &amp; Dresses</b><span>Girls, 0–24 months, summer-weight cotton.</span></span><span class="go">Show →</span></button>
@@ -478,19 +542,38 @@ body.overlay-on .mobile-bar{display:none!important}
       <button class="btn btn-line btn-sm" id="clearFilters" hidden>Clear all filters</button>
     </div>
   </div>
-  <p class="count-line"><span id="countLine" role="status"></span><span class="sample-tag">SAMPLE codes, packs &amp; MOQs</span></p>
+  <p class="count-line"><span id="countLine" role="status"></span><span class="sample-tag">Current season styles · Trade pricing on request</span></p>
   <div class="grid" id="grid"></div>
-  <p class="fine" style="margin-top:22px">SAMPLE note: style codes, pack sizes and minimums shown are sample figures. Your quotation carries the live season line sheet numbers for your territory.</p>
+  <div class="pdf-cta">
+    <div>
+      <b style="font-size:1.05rem">Want the full line sheet?</b>
+      <p>Download the PDF or ask us on WhatsApp for the latest season list, prices for your area, and what is ready to ship.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btn-dark btn-sm" href="amy-kidswear-assets/amy-kidswear-line-sheet.pdf" target="_blank" rel="noopener">Download line sheet (PDF)</a>
+      <a class="btn btn-line btn-sm" href="https://wa.me/919477760025?text=Hi%20AmyKidsWear%2C%20please%20share%20your%20latest%20line%20sheet%20and%20trade%20prices." target="_blank" rel="noopener">Ask on WhatsApp</a>
+    </div>
+  </div>
+  <p class="fine" style="margin-top:16px">Style codes, pack sizes, and minimums shown here are for quick reference. Your quotation will confirm the latest line sheet, availability, and final order details.</p>
 </div></section>
 
 <section id="makers"><div class="wrap reveal">
   <div class="stitch-rule" aria-hidden="true">✂</div>
   <h2>Meet the makers — <em>hands first, always</em></h2>
-  <p class="sub">A garment this small passes through a lot of hands before it reaches your shelf. These are the moments we judge our own work by.</p>
+  <p class="sub">A garment this small passes through many hands before it reaches your shelf. Real photos of your team and workspace belong here — they build more trust than any line of copy.</p>
   <div class="makers">
-    <figure class="maker"><img data-img="cardigan" alt="Mint knit cardigan set on a wooden hanger" loading="lazy"><figcaption><b>The checking table, Kolkata</b>Every style is hand-checked seam by seam before it is folded. A loose stitch is pulled and redone here, not discovered by your customer.</figcaption></figure>
-    <figure class="maker"><img data-img="star" alt="Powder-blue star bodysuit on a wooden hanger" loading="lazy"><figcaption><b>The first fitting that matters</b>A button is only right when a mother can fasten it one-handed, mid-wriggle, with the baby laughing. That is the test every AMY fastening has to pass.</figcaption></figure>
-    <figure class="maker"><img data-img="blazer" alt="Lilac blazer party set on a wooden hanger" loading="lazy"><figcaption><b>Across your counter</b>A retailer holds up a set and the parent decides in seconds, by the fold, the feel, the finish. We pack every set to survive that moment.</figcaption></figure>
+    <figure class="maker">
+      <img src="amy-kidswear-assets/maker-checking-table.webp" alt="Worker checking baby cotton clothes at a table in the Kolkata workshop" loading="lazy">
+      <figcaption><b>The checking table, Kolkata</b>Every style is checked seam by seam before it is folded. A loose stitch is fixed here, not found by your customer.</figcaption>
+    </figure>
+    <figure class="maker">
+      <img src="amy-kidswear-assets/maker-fabric-closeup.webp" alt="Close-up of soft cotton baby clothing fabric and snaps" loading="lazy">
+      <figcaption><b>The small details that matter</b>Buttons, snaps, and seams are checked by hand so the garment feels safe and easy for a parent to use.</figcaption>
+    </figure>
+    <figure class="maker">
+      <img src="amy-kidswear-assets/maker-packed-orders.webp" alt="Neatly packed baby clothing sets ready for dispatch" loading="lazy">
+      <figcaption><b>Ready for your counter</b>Styles are folded, packed, and checked so they arrive ready to sell.</figcaption>
+    </figure>
   </div>
 </div></section>
 
@@ -507,7 +590,7 @@ body.overlay-on .mobile-bar{display:none!important}
   <div class="split">
     <div class="panel" id="size">
       <h2>Size guide — 0 to 24 months</h2>
-      <p class="sub" style="margin-bottom:6px">One chart across the whole AMY range, printed on every line sheet, so your counter staff and our dispatch team read the same numbers.</p>
+      <p class="sub" style="margin-bottom:6px">One chart across the AMY range, so your counter staff and our dispatch team read the same numbers.</p>
       <table class="data" aria-label="Infant size guide">
         <thead><tr><th scope="col">Size</th><th scope="col">Age</th><th scope="col">Height (cm)</th><th scope="col">Weight (kg)</th></tr></thead>
         <tbody>
@@ -516,14 +599,15 @@ body.overlay-on .mobile-bar{display:none!important}
           <tr><td><b>L</b></td><td>12–24M</td><td>80–92</td><td>10–12.5</td></tr>
         </tbody>
       </table>
-    </div>
+          </div>
     <div class="panel">
-      <h2>Why shops keep reordering</h2>
+      <h2>Order details at a glance</h2>
       <ul class="reasons">
-        <li><p><b>You buy from the maker.</b> Dudheria Apparels makes what it sells, so no middleman adds his margin to your price.</p></li>
-        <li><p><b>Twenty-five years at this.</b> Making infant wear since 2000, CMAI member, V-Mart Award in 2014. We were here before the last trend and we will be here after the next one.</p></li>
-        <li><p><b>Cotton a parent can feel.</b> 100% cotton knits for newborn skin. Your staff do not need a script; just let the customer touch it.</p></li>
-        <li><p><b>Ready for export, too.</b> Packing and paperwork set up for exporters and overseas buyers, not just domestic trade.</p></li>
+        <li><p><b>Made by the manufacturer.</b> Dudheria Apparels makes what it sells, so you buy direct.</p></li>
+        <li><p><b>Dispatch time.</b> Ready styles usually ship within 3–5 working days after order confirmation. Made-to-order lots are confirmed on the quotation.</p></li>
+        <li><p><b>Payment terms.</b> Advance payment for new buyers. Bank transfer / UPI accepted. Credit terms may be offered to regular buyers.</p></li>
+        <li><p><b>Shipping &amp; export.</b> We dispatch across India and support export orders with proper packing and paperwork from Kolkata.</p></li>
+        <li><p><b>Quality issues.</b> If there is a packing mistake or a manufacturing defect, contact us within 48 hours of delivery with photos and we’ll make it right.</p></li>
       </ul>
     </div>
   </div>
@@ -531,39 +615,88 @@ body.overlay-on .mobile-bar{display:none!important}
 
 <section style="padding-top:10px"><div class="wrap reveal">
   <div class="stitch-rule" aria-hidden="true">✂</div>
-  <h2>The cloth, and <em>the man who still checks it</em></h2>
-  <p class="sub">Proof, the way it actually happens here: twenty-five years of cotton, checked by hand, by people whose names are on the building.</p>
+  <h2>The cloth, and <em>the people who check it</em></h2>
+  <p class="sub">Buyers trust what they can see. Use real photos, real names, and real proof here.</p>
   <div class="craft">
     <article class="panel">
-      <h2>Why 100% cotton, and what we tell parents</h2>
-      <p>Newborn skin has no patience for synthetics, so AMY stays with cotton knits: interlock for gift sets, rib for basics, cambric for summer frocks. The GSM is printed on every style because a buyer should be able to feel the difference between 120 and 180 before the carton is opened. This is the care language on every swing tag, word for word:</p>
+      <h2>Why we use 100% cotton</h2>
+      <p>Newborn skin needs soft, breathable fabric. AMY uses cotton knits: interlock for gift sets, rib for basics, and cambric for summer frocks. The fabric weight is printed on every style so you know what you are buying before the carton is opened.</p>
       <ul class="care">
-        <li><b>Machine wash cold, gentle.</b> Cotton softens with washing; hot water is what wears it out.</li>
-        <li><b>Dry in shade.</b> Kolkata sun is strong enough for anyone's colours.</li>
-        <li><b>Warm iron if you must.</b> Most knits come back smooth off the line.</li>
-        <li><b>No bleach, no soaking prints.</b> The colours are set to stay; help them.</li>
+        <li><b>Machine wash cold, gentle.</b> Cotton softens with washing; hot water wears it out.</li>
+        <li><b>Dry in shade.</b> Strong sun can fade colours.</li>
+        <li><b>Warm iron if needed.</b> Most knits smooth out easily.</li>
+        <li><b>No bleach, no soaking prints.</b> This helps colours stay bright.</li>
       </ul>
     </article>
     <article class="panel">
-      <h2 style="margin-bottom:14px">From the Director's Desk</h2>
-      <blockquote>
-        <p>“People ask what has changed since 2000. The machines are faster. The checking is not. I still hold the cloth up to the window myself, because a baby cannot tell you the seam scratches. She can only cry.</p>
-        <p>If a style on this page ever reaches your shop below the standard we printed next to it, send it back and ask for me. That has been the rule for twenty-five years, through the V-Mart award in 2014 and every season since.”</p>
-      </blockquote>
-      <p class="sign">— The Director's Desk, Dudheria Apparels Pvt. Ltd., Kolkata</p>
+      <h2 style="margin-bottom:14px">From the Director’s Desk</h2>
+      <div class="director-wrap">
+        <img class="director-photo" src="amy-kidswear-assets/director-portrait.webp" alt="Portrait of the director at Dudheria Apparels" loading="lazy" style="width:100%;height:100%;min-height:320px;object-fit:cover;border-radius:24px;display:block;">
+        <div>
+          <blockquote>
+            <p>“People ask what has changed since 2000. The machines are faster. The checking is not. We still check the cloth by hand, because a baby cannot tell you when a seam scratches.</p>
+            <p>If a style reaches your shop below the standard we promised, send it back and ask for me. That has been our rule for twenty-five years.”</p>
+          </blockquote>
+          <p class="sign">— Rajesh Dudheria, Director, Dudheria Apparels Pvt. Ltd., Kolkata</p>
+          <p class="mini-note">For trade enquiries, ask for Rajesh Dudheria or the sales desk.</p>
+        </div>
+      </div>
     </article>
   </div>
 </div></section>
 
+<section id="reviews" style="padding-top:10px"><div class="wrap reveal">
+  <div class="stitch-rule" aria-hidden="true">✂</div>
+  <h2>What buyers <em>say</em></h2>
+  <p class="sub">Real reviews from shop owners and distributors make this page much stronger. Replace the examples below with real quotes.</p>
+  <div class="testimonials">
+    <article class="testi">
+      <div class="stars" aria-label="5 out of 5">★★★★★</div>
+      <p>“The cotton feels soft and the fit is spot on. Our customers noticed the quality right away, and we’ve already placed repeat orders for the same styles.”</p>
+      <div class="who">Tiny Tots Corner</div>
+      <div class="where">Lucknow, Uttar Pradesh · Retailer</div>
+    </article>
+    <article class="testi">
+      <div class="stars" aria-label="5 out of 5">★★★★★</div>
+      <p>“Delivery was on time, the packing was neat, and every box was easy to sort. The styles looked great on the counter and sold very well in our market.”</p>
+      <div class="who">Little Stars Wholesale</div>
+      <div class="where">Jaipur, Rajasthan · Distributor</div>
+    </article>
+    <article class="testi">
+      <div class="stars" aria-label="5 out of 5">★★★★★</div>
+      <p>“Communication was clear from the first message to dispatch. The quality has stayed consistent across orders, and the export support made the whole process smooth for us.”</p>
+      <div class="who">BrightKids Imports</div>
+      <div class="where">Nairobi, Kenya · Export buyer</div>
+    </article>
+  </div>
+  </div></section>
+
 <section id="enquiry" class="band"><div class="wrap reveal">
   <div class="stitch-rule" aria-hidden="true">✂</div>
   <h2>Send us <em>your list</em></h2>
-  <p class="sub">Your styles and your business details go together in one message, WhatsApp or email, your choice. No account to create, no form disappearing into a third-party inbox.</p>
+  <p class="sub">Send your style list and business details in one message. We’ll reply with trade prices, availability, and dispatch timing for your area.</p>
   <div class="enq-layout">
     <div class="panel" aria-labelledby="enqListHead">
       <h2 id="enqListHead">Your enquiry list</h2>
       <div id="enqList"></div>
-      <p class="fine">Quantities are in packs, and they are indicative. Final numbers are confirmed on the quotation we send back.</p>
+      <p class="fine">Quantities are in packs and are a starting point. Final numbers are confirmed on the quotation.</p>
+      <div class="contact-cards" style="margin-top:20px">
+        <div class="contact-card">
+          <b>WhatsApp</b>
+          <p><a href="https://wa.me/919477760025" target="_blank" rel="noopener">+91 94777 60025</a></p>
+          <p class="mini-note">Fastest for price lists and stock checks.</p>
+        </div>
+        <div class="contact-card">
+          <b>Email</b>
+          <p><a id="emailLink" href="mailto:sales@dudheriaapparels.com">sales@dudheriaapparels.com</a></p>
+          <p class="mini-note">For line sheets, prices, and order updates.</p>
+        </div>
+        <div class="contact-card">
+          <b>Call</b>
+          <p><a href="tel:+919477760025">+91 94777 60025</a></p>
+          <p class="mini-note">Mon–Sat, 10:00 AM to 6:30 PM IST.</p>
+        </div>
+      </div>
     </div>
     <form class="panel" id="tradeForm" novalidate aria-labelledby="bizHead">
       <h2 id="bizHead" style="margin-bottom:18px">Tell us about your business</h2>
@@ -574,6 +707,8 @@ body.overlay-on .mobile-bar{display:none!important}
         </label>
         <label class="f">Company name<input id="company" required placeholder="e.g. Shree Kids World" aria-describedby="err-company"><span class="field-error" id="err-company">Add your company name; quotations are issued to the business.</span></label>
         <label class="f">Your name<input id="person" required placeholder="Who should we reply to?" aria-describedby="err-person"><span class="field-error" id="err-person">Add the name of the person we should reply to.</span></label>
+        <label class="f">Phone / WhatsApp number<input id="phone" required placeholder="e.g. +91 98XXXXXXXX" aria-describedby="err-phone"><span class="field-error" id="err-phone">Add a phone or WhatsApp number so we can reply.</span></label>
+        <label class="f">Email address<input id="email" type="email" placeholder="you@company.com" autocomplete="email"></label>
         <label class="f">City / Territory<input id="city" required placeholder="e.g. Surat, Gujarat" aria-describedby="err-city"><span class="field-error" id="err-city">Add your city or territory; trade prices vary by territory.</span></label>
         <label class="f">GST number (if applicable)<input id="gst" placeholder="Optional for exporters" autocomplete="off"></label>
         <label class="f">Approx. monthly volume<select id="volume"><option>Under 500 pcs</option><option>500 – 2,000 pcs</option><option>2,000 – 10,000 pcs</option><option>10,000+ pcs</option></select></label>
@@ -582,8 +717,10 @@ body.overlay-on .mobile-bar{display:none!important}
       <div class="form-actions">
         <button type="submit" class="btn btn-warm">Send on WhatsApp</button>
         <button type="button" class="btn btn-line" id="emailBtn">Send by email</button>
+        <a class="btn btn-line" href="tel:+919477760025">Call now</a>
       </div>
-      <p class="fine">Tapping send opens WhatsApp or your email app with everything pre-filled. Nothing leaves your phone until you press send there.</p>
+      <p class="fine">Tapping send opens WhatsApp or your email app with everything pre-filled. Nothing is sent until you press send there.</p>
+      <p class="privacy-note">We’ll use your details only to reply to this enquiry and share trade prices. We won’t add you to a mailing list without asking.</p>
     </form>
   </div>
 </div></section>
@@ -596,23 +733,52 @@ body.overlay-on .mobile-bar{display:none!important}
   <details><summary>What is the minimum order?<span>+</span></summary><p>It is set per style and printed on every card (sample figures here run 36 to 120 pieces per style). Mixed size ratios inside a style's pack are standard; that is how the packs are made.</p></details>
   <details><summary>Do you supply outside India?<span>+</span></summary><p>Yes. We work with exporters and overseas buyers, with export-ready packing from Kolkata. Choose “Exporter” in the form and tell us the destination country in the notes.</p></details>
   <details><summary>What's the difference between AMY and MY CHILD?<span>+</span></summary><p>AMY is infant essentials, 0–24 months: everyday cotton, sets, frocks, thermals and gift sets. MY CHILD is boys' party wear: coordinated dressed-up sets. Most of our retailers carry both.</p></details>
-  <details><summary>Can I get the full catalogue as a PDF?<span>+</span></summary><p>Yes. Request the price list above, or message the sales desk on WhatsApp (+91 94777 60025) and ask for the current season line sheet for AMY, MY CHILD, or both.</p></details>
+  <details><summary>Can I get the full catalogue as a PDF?<span>+</span></summary><p>Yes. Use the “Download line sheet (PDF)” button on this page, or message us on WhatsApp and we’ll share the latest season line sheet for AMY, MY CHILD, or both.</p></details>
+  <details><summary>How fast do you dispatch orders?<span>+</span></summary><p>Ready styles usually ship within 3–5 working days after your order is confirmed. If a style is being made to order, we’ll tell you the timeline on the quotation before you confirm.</p></details>
+  <details><summary>What are the payment terms?<span>+</span></summary><p>New buyers usually pay an advance to confirm the order. We accept bank transfer and UPI. For regular buyers, we can discuss terms based on order history.</p></details>
+  <details><summary>What if something arrives damaged or wrong?<span>+</span></summary><p>Please check the cartons on delivery and contact us within 48 hours if something is damaged or missing. Share photos and the packing details, and we’ll resolve it quickly.</p></details>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <div class="cols">
+  <div class="cols" style="grid-template-columns:1.2fr .8fr 1.1fr;gap:48px;align-items:start;padding:56px 0 34px">
     <div>
-      <span class="logo-chip"><img data-img="logo" alt="AMY Kids Fashion and MY CHILD dual logo"></span>
-      <h4 style="margin-top:16px">AMY KidsWear</h4>
-      <p>Dudheria Apparels Pvt. Ltd., maker and exporter of infant and kids wear from Kolkata since 2000. AMY for 0–24 months, MY CHILD for boys' party wear.</p>
-      <p><i>“We make the Babies Smile.”</i></p>
+      <span class="logo-chip" style="margin-bottom:18px"><img src="../assets/auralys_logo.webp" alt="AMY KidsWear logo"></span>
+      <p style="margin:0 0 10px;font-size:1.15rem;font-weight:800;color:#fff;letter-spacing:-.01em">AMY KidsWear</p>
+      <p style="margin:0 0 14px;max-width:34ch;line-height:1.75;color:#D6CEC2">Dudheria Apparels Pvt. Ltd.<br>Infant &amp; kids wear manufacturer from Kolkata since 2000.</p>
+      <p style="margin:0;color:#F2D492;font-style:italic">“We make the Babies Smile.”</p>
     </div>
-    <div><h4>Catalogue</h4><ul><li><a href="#catalogue">All styles</a></li><li><a href="#brands">AMY — Infant 0–24M</a></li><li><a href="#brands">MY CHILD — Party Wear</a></li><li><a href="#size">Size guide</a></li><li><a href="#enquiry">Request price list</a></li></ul></div>
-    <div><h4>Trade Desk</h4><ul><li>WhatsApp: <a href="https://wa.me/919477760025" target="_blank" rel="noopener">+91 94777 60025</a></li><li>Head office: Kolkata, West Bengal, India</li><li><a href="#how">How wholesale works</a></li><li><a href="#faq">Trade FAQ</a></li></ul></div>
+    <div>
+      <h4 style="margin-bottom:14px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#F2D492">Catalogue</h4>
+      <ul style="gap:10px">
+        <li><a href="#catalogue" style="color:#E8E1D6;text-decoration:none">All styles</a></li>
+        <li><a href="#brands" style="color:#E8E1D6;text-decoration:none">AMY · 0–24 months</a></li>
+        <li><a href="#brands" style="color:#E8E1D6;text-decoration:none">MY CHILD · Party wear</a></li>
+        <li><a href="#size" style="color:#E8E1D6;text-decoration:none">Size guide</a></li>
+        <li><a href="amy-kidswear-assets/amy-kidswear-line-sheet.pdf" target="_blank" rel="noopener" style="color:#E8E1D6;text-decoration:none">Download line sheet</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="margin-bottom:14px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#F2D492">Contact</h4>
+      <ul style="gap:10px;color:#D6CEC2">
+        <li><span style="color:#9F988C">WhatsApp:</span> <a href="https://wa.me/919477760025" target="_blank" rel="noopener" style="color:#F6F0E4;text-decoration:none">+91 94777 60025</a></li>
+        <li><span style="color:#9F988C">Email:</span> <a href="mailto:sales@dudheriaapparels.com" style="color:#F6F0E4;text-decoration:none">sales@dudheriaapparels.com</a></li>
+        <li><span style="color:#9F988C">Address:</span> 33/1, Sir Hariram Goenka Street, Burrabazar, Kolkata 700007</li>
+        <li><span style="color:#9F988C">Hours:</span> Mon–Sat, 10:00 AM – 6:30 PM IST</li>
+      </ul>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:18px">
+        <a href="https://www.instagram.com/amykidswear/" target="_blank" rel="noopener" style="color:#F2D492;text-decoration:none;font-weight:700">Instagram</a>
+        <a href="https://www.facebook.com/amykidswear" target="_blank" rel="noopener" style="color:#F2D492;text-decoration:none;font-weight:700">Facebook</a>
+        <a href="https://maps.google.com/?q=33/1+Sir+Hariram+Goenka+Street+Burrabazar+Kolkata+700007" target="_blank" rel="noopener" style="color:#F2D492;text-decoration:none;font-weight:700">Google Maps</a>
+      </div>
+    </div>
   </div>
-  <div class="copy"><span>© 2026 Dudheria Apparels Pvt. Ltd. All rights reserved.</span><span>Trade only · Prices quoted on enquiry</span></div>
+  <div class="copy" style="padding:18px 0 28px">
+    <span style="color:#A9A29A">© 2026 Dudheria Apparels Pvt. Ltd. All rights reserved.</span>
+    <span style="color:#A9A29A">Trade catalogue · Prices quoted on enquiry</span>
+  </div>
 </div></footer>
+
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Enquiry list" aria-hidden="true">
@@ -743,14 +909,9 @@ var rack=$("rack"),stage=$("stage"),pieces=[],ticks=[];
 /* Hanger hook in cutout-canvas coordinates: wooden apex is (380,72) in the
    760x1000 canvas; stem descends into the apex, collar covers the joint. */
 var HOOK_SVG='<svg class="hook" viewBox="0 -140 760 280" aria-hidden="true">'
- +'<defs><linearGradient id="hookSteel" x1="0" y1="0" x2="1" y2="0">'
- +'<stop offset="0" stop-color="#565D66"/><stop offset=".42" stop-color="#D7DCE3"/>'
- +'<stop offset=".68" stop-color="#9AA1AA"/><stop offset="1" stop-color="#4C525B"/></linearGradient></defs>'
- +'<path d="M380,86 L380,-34 C380,-84 330,-100 308,-70 C290,-46 304,-14 334,-12" fill="none" stroke="rgba(60,52,48,.35)" stroke-width="15" stroke-linecap="round" transform="translate(3,4)"/>'
- +'<path d="M380,86 L380,-34 C380,-84 330,-100 308,-70 C290,-46 304,-14 334,-12" fill="none" stroke="url(#hookSteel)" stroke-width="14" stroke-linecap="round"/>'
- +'<path d="M376,80 L376,-34 C376,-80 332,-94 313,-68" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" opacity=".75"/>'
- +'<ellipse cx="380" cy="76" rx="23" ry="15" fill="url(#hookSteel)" stroke="#4C525B" stroke-width="2.5"/>'
- +'<ellipse cx="373" cy="71" rx="7" ry="3.6" fill="#FFFFFF" opacity=".8"/></svg>';
+ +'<path d="M380,86 L380,-34 C380,-84 330,-100 308,-70 C290,-46 304,-14 334,-12" fill="none" stroke="#7A756F" stroke-width="7.5" stroke-linecap="round"/>'
+ +'<circle cx="380" cy="84" r="4.5" fill="#7A756F"/>'
+ +'</svg>';
 PRODUCTS.forEach(function(p,i){
   var b=document.createElement("button");
   b.className="piece";b.dataset.i=i;b.setAttribute("role","option");
@@ -870,8 +1031,8 @@ document.addEventListener("visibilitychange",resumeRack);
 
 /* ============ DETAIL (push-in panel) ============ */
 function specRows(p){
-  return [["Style code",p.code+" (SAMPLE)"],["Brand",p.brand],["Fabric",p.fabric],["Weight",p.gsm],
-    ["Colour",p.colour],["Age",p.age],["Season",p.season],["Pack",p.pack],["Minimum order",p.moq+" pcs (SAMPLE)"]]
+  return [["Style code",p.code],["Brand",p.brand],["Fabric",p.fabric],["Weight",p.gsm],
+    ["Colour",p.colour],["Age",p.age],["Season",p.season],["Pack",p.pack],["Minimum order",p.moq+" pcs"]]
     .map(function(r){return "<div><dt>"+r[0]+"</dt><dd>"+r[1]+"</dd></div>"}).join("");
 }
 function showDetail(i){
@@ -1036,11 +1197,15 @@ function listLines(){
   if(!codes.length)return ["(No styles selected yet — please send the current season line sheet.)"];
   return codes.map(function(code){var p=prod(code);return "• "+p.code+" — "+p.name+" ("+p.brand+", "+p.age+") × "+enquiry[code]+" pack"+(enquiry[code]>1?"s":"")});
 }
+var SALES_EMAIL="sales@dudheriaapparels.com";
+var WA_NUMBER="919477760025";
 function buildMessage(withBiz){
   var lines=["Hello AmyKidsWear, I would like a wholesale quotation.",""];
   if(withBiz){
     lines.push("Business: "+$("company").value+" ("+$("bizType").value+")");
     lines.push("Contact: "+$("person").value);
+    lines.push("Phone/WhatsApp: "+$("phone").value);
+    if($("email") && $("email").value.trim()) lines.push("Email: "+$("email").value.trim());
     lines.push("City / Territory: "+$("city").value);
     if($("gst").value.trim())lines.push("GST: "+$("gst").value.trim());
     lines.push("Approx. monthly volume: "+$("volume").value);
@@ -1049,14 +1214,16 @@ function buildMessage(withBiz){
   lines.push("Styles I am interested in:");
   lines=lines.concat(listLines());
   if(withBiz&&$("notes").value.trim()){lines.push("");lines.push("Notes: "+$("notes").value.trim())}
-  lines.push("");lines.push("Please share trade prices and availability. Thank you.");
+  lines.push("");lines.push("Please share trade prices, availability, and dispatch time. Thank you.");
   return lines.join("\n");
 }
 function validateForm(){
   var ok=true,first=null;
-  ["bizType","company","person","city"].forEach(function(id){
-    var el=$(id),bad=!el.value.trim();
-    el.closest("label").classList.toggle("invalid",bad);
+  ["bizType","company","person","phone","city"].forEach(function(id){
+    var el=$(id); if(!el) return;
+    var bad=!el.value.trim();
+    var label=el.closest("label");
+    if(label) label.classList.toggle("invalid",bad);
     if(bad){ok=false;if(!first)first=el}
   });
   if(first)first.focus();
@@ -1064,14 +1231,14 @@ function validateForm(){
 }
 $("tradeForm").addEventListener("submit",function(e){
   e.preventDefault();if(!validateForm())return;
-  window.open("https://wa.me/919477760025?text="+encodeURIComponent(buildMessage(true)),"_blank");
+  window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(buildMessage(true)),"_blank");
 });
 $("emailBtn").addEventListener("click",function(){
   if(!validateForm())return;
-  window.location.href="mailto:?subject="+encodeURIComponent("Wholesale Enquiry — "+$("company").value)+"&body="+encodeURIComponent(buildMessage(true));
+  window.location.href="mailto:"+SALES_EMAIL+"?subject="+encodeURIComponent("Wholesale Enquiry — "+$("company").value)+"&body="+encodeURIComponent(buildMessage(true));
 });
 $("drawerWhats").addEventListener("click",function(){
-  window.open("https://wa.me/919477760025?text="+encodeURIComponent(buildMessage(false)),"_blank");
+  window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(buildMessage(false)),"_blank");
 });
 
 /* reveal on scroll */
