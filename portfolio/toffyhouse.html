@@ -267,16 +267,65 @@ footer .brand{font-size:24px;font-weight:800;letter-spacing:-.02em}footer .brand
 .chimney{right:25%;top:0;height:52px}
 .smoke{right:calc(25% + 7px)}
 @media(max-width:759px){.chimney{right:27%;top:-4px;height:38px}.smoke{right:calc(27% + 4px)}}
-</style></head>
+</style><style>
+/* ===== V12 pattern preview (Toffyhouse identity kept) ===== */
+/* Category rail */
+.cat-rail{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.cat-tile{flex:0 0 150px;text-align:left;padding:0;scroll-snap-align:start}
+.cat-tile .ph{display:block;aspect-ratio:4/5;overflow:hidden;background:#EEEDE8;border:2px solid transparent}
+.cat-tile b{display:block;font-size:16px;font-weight:700;padding:12px 2px 0;min-height:62px}
+.cat-tile b span{display:block;color:var(--pine);font-size:13px;font-weight:600;margin-top:2px}
+.cat-tile[aria-pressed="true"] .ph{border-color:var(--pine)}
+.cat-tile[aria-pressed="true"] b{color:var(--pine)}
+/* Price quick filters */
+.filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:-6px 0 18px}
+.filter-label{font-size:14px;font-weight:800;letter-spacing:.02em}
+.price-row{display:flex;flex-wrap:wrap;gap:8px}
+.price-btn{border:1px solid var(--ink);border-radius:999px;min-height:44px;padding:0 16px;font-size:14px;font-weight:700;background:var(--bg);display:inline-flex;align-items:center;justify-content:center}
+.price-btn[aria-pressed="true"]{background:var(--rose,#8E3B4F);border-color:var(--rose,#8E3B4F);color:#fff}
+/* Price prominence + clearer size chips (alignment grid unchanged) */
+.card .price{font-size:21px;font-weight:800;color:var(--rose,#8E3B4F);letter-spacing:-.01em}
+.card .price .sample{color:var(--pine)}
+.sizes button{border-color:#B9B7AE;background:#FBF7EF}
+.sizes button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+.card.highlight{outline:3px solid var(--rose,#8E3B4F);outline-offset:6px}
+/* Picked for you rail */
+.picked-rail{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.picked-card{flex:0 0 196px;text-align:left;padding:0;scroll-snap-align:start;display:flex;flex-direction:column}
+.picked-card .ph{display:block;aspect-ratio:4/5;overflow:hidden;background:#EEEDE8}
+.picked-name{display:block;font-size:15px;font-weight:600;line-height:1.35;margin-top:12px;min-height:2.7em}
+.picked-price{display:block;font-size:19px;font-weight:800;color:var(--rose,#8E3B4F);margin-top:4px}
+.picked-sizes{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:6px;line-height:1.6}
+.trust-note{margin-top:16px;font-size:14px;color:var(--muted);max-width:62ch}
+/* Mobile sticky bottom bar */
+.bottom-bar{display:none}
+@media(max-width:759px){
+ body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+ .bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:grid;transform:translateY(110%);transition:transform .3s ease}
+ .bottom-bar.show{transform:none}
+ .bottom-bar{grid-template-columns:1fr 1fr 1fr;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .bottom-bar a,.bottom-bar button{min-height:60px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-decoration:none}
+ .bottom-bar button b{color:var(--pine);margin-left:2px}
+ .cat-tile{flex-basis:132px}
+
+ .picked-card{flex-basis:168px}
+}
+@media(min-width:760px){
+ .cat-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;overflow:visible}
+ .cat-tile{flex:none}
+ .picked-card{flex-basis:240px}
+}
+</style>
+</head>
 <body>
 <a class="skip" href="#shop">Skip to shop</a>
 <header><div class="wrap header-in">
  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span> Menu</button>
  <a class="logo" href="#" aria-label="Toffyhouse home"><img data-img="logo" alt="Toffyhouse" width="1539" height="1548"></a>
- <nav class="main" aria-label="Main"><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#fabric">Fabric</a><a href="#size-guide">Size guide</a><a href="#gifting">Gifting</a></nav>
+ <nav class="main" aria-label="Main"><a href="#shop">Shop</a><a href="#category">Category</a><a href="#collections">Collections</a><a href="#fabric">Fabric</a><a href="#size-guide">Size guide</a><a href="#gifting">Gifting</a></nav>
  <button class="bag-btn" id="bagBtn">Bag (<b id="count">0</b>)</button>
 </div>
-<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile"><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#fabric">Fabric</a><a href="#size-guide">Size guide</a><a href="#gifting">Gifting</a><a href="#contact">Contact</a></nav>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile"><a href="#shop">Shop</a><a href="#category">Shop by category</a><a href="#picked">Picked for you</a><a href="#collections">Collections</a><a href="#fabric">Fabric</a><a href="#size-guide">Size guide</a><a href="#gifting">Gifting</a><a href="#contact">Contact</a></nav>
 </header>
 
 <div class="hero"><div class="wrap house-hero">
@@ -318,10 +367,35 @@ footer .brand{font-size:24px;font-weight:800;letter-spacing:-.02em}footer .brand
   <div class="ground" aria-hidden="true"></div>
  </div>
 </div></div>
+<section id="category" aria-label="Shop by category" style="padding-bottom:8px"><div class="wrap">
+ <div class="sec-head"><h2>Shop by category</h2><div class="note">Tap a category to filter the shop</div></div>
+ <div class="cat-rail" role="group" aria-label="Filter by category">
+  <button type="button" class="cat-tile" data-category="romper" aria-pressed="false"><span class="ph"><img data-img="18256027" alt="Baby wearing Toffyhouse sea green romper" loading="lazy"></span><b>Rompers <span>3 styles</span></b></button>
+  <button type="button" class="cat-tile" data-category="set" aria-pressed="false"><span class="ph"><img data-img="16149966" alt="Child wearing Toffyhouse striped jacket and skirt set" loading="lazy"></span><b>Sets <span>8 styles</span></b></button>
+  <button type="button" class="cat-tile" data-category="frock" aria-pressed="false"><span class="ph"><img data-img="24002613" alt="Child wearing Toffyhouse tartan frock" loading="lazy"></span><b>Frocks &amp; dresses <span>4 styles</span></b></button>
+  <button type="button" class="cat-tile" data-category="winter" aria-pressed="false"><span class="ph"><img data-img="22746966" alt="Toffyhouse nautical sweater set" loading="lazy"></span><b>Winter knits <span>5 styles</span></b></button>
+ </div>
+</div></section>
+
 <section id="shop"><div class="wrap">
  <div class="sec-head"><h2 id="shopHeading">Shop all</h2><div class="note">FirstCry prices, <span class="sample">SAMPLE</span> concept</div></div>
+ <div class="filter-bar">
+  <span class="filter-label" id="priceLabel">Shop by price</span>
+  <div class="price-row" role="group" aria-labelledby="priceLabel">
+   <button type="button" class="price-btn" data-price="all" aria-pressed="true">All prices</button>
+   <button type="button" class="price-btn" data-price="under600" aria-pressed="false">Under ₹600</button>
+   <button type="button" class="price-btn" data-price="600-900" aria-pressed="false">₹600–900</button>
+   <button type="button" class="price-btn" data-price="over900" aria-pressed="false">Over ₹900</button>
+  </div>
+  <span class="sample">SAMPLE PRICES</span>
+ </div>
  <p class="result-count"><span id="resultCount" aria-live="polite"></span><button type="button" class="clear-filter" id="clearFilter" hidden>Clear filters</button></p>
  <div class="products" id="products"></div>
+</div></section>
+
+<section id="picked" aria-label="Picked for you" style="border-top:1px solid var(--line)"><div class="wrap">
+ <div class="sec-head"><h2>Picked for you</h2><div class="note">Tap a style to find it in the shop</div></div>
+ <div class="picked-rail" id="pickedRail"></div>
 </div></section>
 
 <section aria-label="Shop by age" style="border-top:1px solid var(--line)"><div class="wrap">
@@ -350,7 +424,7 @@ footer .brand{font-size:24px;font-weight:800;letter-spacing:-.02em}footer .brand
 </div></section>
 
 <section class="fabric" id="fabric"><div class="wrap">
- <div class="sec-head"><h2>Fabric and care</h2><div class="note">Fabric as listed on FirstCry</div></div>
+ <div class="sec-head"><h2>Fabric, seams and care</h2><div class="note">Fabric as listed on FirstCry, per style</div></div>
  <div class="strip">
   <div class="ph"><img data-img="fabric1" alt="Close crop of Toffyhouse fleece bear set" loading="lazy"></div>
   <div class="ph"><img data-img="fabric2" alt="Close crop of Toffyhouse frill sweater set" loading="lazy"></div>
@@ -362,7 +436,9 @@ footer .brand{font-size:24px;font-weight:800;letter-spacing:-.02em}footer .brand
   <li><b>Washing</b><span><span class="confirm">[TO CONFIRM]</span></span></li>
   <li><b>Care label</b><span><span class="confirm">[TO CONFIRM]</span></span></li>
   <li><b>Sizes</b><span>0–1M to 2–3Y, by style</span></li>
+  <li><b>Size help</b><span>See the size guide below; contact <span class="confirm">[TO CONFIRM]</span></span></li>
  </ul>
+ <p class="trust-note">No certification claims are made in this preview. Anything marked <span class="confirm">[TO CONFIRM]</span> needs the brand&rsquo;s confirmation before it is published.</p>
 </div></section>
 
 <section id="size-guide"><div class="wrap split">
@@ -405,6 +481,12 @@ footer .brand{font-size:24px;font-weight:800;letter-spacing:-.02em}footer .brand
  <div class="legal"><span>Preview. Prices SAMPLE.</span><span>Concept only. Product images and prices from FirstCry / Toffyhouse listings, 24 Dec 2026. Rights clearance required before commercial use.</span></div>
 </div></footer>
 
+<nav class="bottom-bar" aria-label="Quick actions">
+ <a href="#shop">Shop</a>
+ <a href="#gifting">Gift</a>
+ <button type="button" id="bagBtnBottom">Bag (<b id="countBottom">0</b>)</button>
+</nav>
+
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Shopping bag">
  <div class="drawer-head"><h2>Bag</h2><button class="close" id="closeCart" aria-label="Close bag">×</button></div>
@@ -421,19 +503,24 @@ const BANDS={"0-6":{label:"0–6 months",min:0,max:6},"6-12":{label:"6–12 mont
 const COLLECTIONS={winter:"Winter knits",newborn:"Newborn",occasion:"Occasion",everyday:"Everyday"};
 const PRODUCTS=[{"name": "Bees Embroidery Dungaree Romper, Lemon Yellow", "price": 461, "sizes": ["0–1M", "1–3M", "3–6M"], "collections": ["newborn", "everyday"], "fabric": "100% cotton knit", "url": "https://www.firstcry.com/toffyhouse/toffyhouse-100-cotton-knit-full-sleeves-t-shirt-and-dungaree-style-romper-with-bees-embroidery-lemon-yellow-and-white/18229312/product-detail", "code": "FC 18229312", "img": "18229312"}, {"name": "Peter Pan Collar Footed Romper, Sea Green", "price": 519, "sizes": ["0–1M", "1–3M", "3–6M"], "collections": ["newborn", "everyday"], "fabric": "100% cotton knit", "url": "https://www.firstcry.com/toffyhouse/toffyhouse-100-cotton-knit-full-sleeves-footed-peter-pan-collared-romper-with-floral-embroidery-sea-green/18256027/product-detail", "code": "FC 18256027", "img": "18256027"}, {"name": "Striped Anchor Romper, Navy Blue", "price": 836, "sizes": ["0–1M", "1–3M", "3–6M", "6–9M"], "collections": ["newborn", "everyday"], "fabric": "100% cotton knit", "url": "https://www.firstcry.com/toffyhouse/toffyhouse-100-cotton-knit-full-sleeves-collared-romper-with-stripes-and-anchor-embroidery-navy-blue/23933710/product-detail", "code": "FC 23933710", "img": "23933710"}, {"name": "Frill Sweater Set, Light Yellow", "price": 908, "sizes": ["0–1M", "1–3M", "3–6M"], "collections": ["newborn", "winter"], "fabric": "Knit", "url": "https://www.firstcry.com/toffyhouse/toffyhouse-knit-full-sleeves-sweater-sets-with-frill-detailing-light-yellow/22746847/product-detail", "code": "FC 22746847", "img": "22746847"}, {"name": "Santa Sweater and Pant Set, Red", "price": 956, "sizes": ["0–1M", "1–3M", "3–6M", "6–9M"], "collections": ["winter"], "fabric": "Cotton knit", "url": "https://www.firstcry.com/toffyhouse/toffyhouse-cotton-knit-full-sleeves-sweater-and-pant-with-full-length-and-santa-claus-design-in-red/24383957/product-detail", "code": "FC 24383957", "img": "24383957"}, {"name": "Tartan Plaid Bow Frock, White", "price": 788, "sizes": ["3–6M", "6–9M", "9–12M", "12–18M"], "collections": ["occasion"], "fabric": "100% cotton knit", "url": "https://www.firstcry.com/toffyhouse/toffyhouse-100-cotton-knit-full-sleeves-frock-with-bow-applique-and-tartan-plaid-print-in-white/24002613/product-detail", "code": "FC 24002613", "img": "24002613"}, {"name": "One-Piece Frock, Off White", "price": 769, "sizes": ["3–6M", "6–9M", "9–12M", "12–18M"], "collections": ["occasion", "everyday"], "fabric": "100% cotton knit", "url": "https://www.firstcry.com/toffyhouse/toffyhouse-100-cotton-knit-one-piece-frock-with-full-sleeves-off-white/24290472/product-detail", "code": "FC 24290472", "img": "24290472"}, {"name": "Polo T-Shirt, Red and Navy Blue", "price": 549, "sizes": ["3–6M", "6–9M", "9–12M", "12–18M"], "collections": ["everyday"], "fabric": "Knitted", "url": "https://www.firstcry.com/toffyhouse/toffyhouse-knitted-half-sleeves-polo-t-shirt-with-text-embroidery-red-and-navy-blue/21749437/product-detail", "code": "FC 21749437", "img": "21749437"}, {"name": "Striped Jacket and Skirt Set", "price": 537, "sizes": ["3–6M", "6–9M", "9–12M", "12–18M", "18–24M", "2–3Y"], "collections": ["occasion"], "fabric": "100% cotton knit", "url": "https://www.firstcry.com/toffyhouse/toffyhouse-100-cotton-knit-half-sleeves-top-with-striped-jacket-and-skirt-bow-applique-multicolour/16149966/product-detail", "code": "FC 16149966", "img": "16149966"}, {"name": "Fleece Bear Sweatshirt and Jogger Set", "price": 769, "sizes": ["6–9M", "9–12M", "12–18M", "18–24M"], "collections": ["winter"], "fabric": "100% cotton fleece knit", "url": "https://www.firstcry.com/toffyhouse/toffyhouse-100-cotton-fleece-knit-full-sleeves-sweatshirt-and-jogger-fit-lounge-pant-with-full-length-and-bear-print-in-cream-and-brown/24265875/product-detail", "code": "FC 24265875", "img": "24265875"}, {"name": "Hearts Top and Leggings Set, Light Yellow", "price": 632, "sizes": ["9–12M", "12–18M", "18–24M", "2–3Y"], "collections": ["everyday"], "fabric": "100% cotton interlock knit", "url": "https://www.firstcry.com/toffyhouse/toffyhouse-100-cotton-interlock-knit-full-sleeves-top-and-leggings-set-with-hearts-print-in-light-yellow/23687620/product-detail", "code": "FC 23687620", "img": "23687620"}, {"name": "Nautical Sweater Set, Golden", "price": 1364, "sizes": ["9–12M", "12–18M", "18–24M", "2–3Y"], "collections": ["winter"], "fabric": "Knit", "url": "https://www.firstcry.com/toffyhouse/toffyhouse-knit-full-sleeves-sweater-set-with-nautical-theme-design-golden/22746966/product-detail", "code": "FC 22746966", "img": "22746966"}, {"name": "Fleece Floral Frock, Light Peach", "price": 896, "sizes": ["9–12M", "12–18M", "18–24M", "2–3Y"], "collections": ["winter", "occasion"], "fabric": "100% cotton fleece knit", "url": "https://www.firstcry.com/toffyhouse/toffyhouse-100-cotton-fleece-knit-frock-with-full-sleeves-and-floral-print-in-light-peach/23930103/product-detail", "code": "FC 23930103", "img": "23930103"}, {"name": "Lucky Bunny Night Suit, Cream", "price": 496, "sizes": ["9–12M", "12–18M", "18–24M", "2–3Y"], "collections": ["everyday"], "fabric": "100% cotton single jersey knit", "url": "https://www.firstcry.com/toffyhouse/toffyhouse-100-cotton-single-jersey-knit-front-open-full-sleeves-co-ord-t-shirt-and-pajama-night-suit-with-lucky-bunny-text-and-bunny-print-cream/23924363/product-detail", "code": "FC 23924363", "img": "23924363"}, {"name": "Party Shirt and Suspender Pant, Navy Blue", "price": 956, "sizes": ["9–12M", "12–18M", "18–24M", "2–3Y"], "collections": ["occasion"], "fabric": "100% woven cotton poplin", "url": "https://www.firstcry.com/toffyhouse/toffyhouse-100-woven-cotton-poplin-full-sleeves-party-shirt-and-pant-with-suspender-and-nautical-print-navy-blue/23422724/product-detail", "code": "FC 23422724", "img": "23422724"}, {"name": "Fit and Flare Bow Frock, Red", "price": 769, "sizes": ["9–12M", "12–18M", "18–24M", "2–3Y"], "collections": ["occasion"], "fabric": "100% cotton woven", "url": "https://www.firstcry.com/toffyhouse/toffyhouse-100-cotton-woven-fit-and-flare-frock-with-full-sleeves-and-bow-applique-in-red/23926928/product-detail", "code": "FC 23926928", "img": "23926928"}];
 function sizeRange(s){const m=s.match(/(\d+)–(\d+)(M|Y)/);let a=+m[1],b=+m[2];if(m[3]==='Y'){a*=12;b*=12;}return[a,b];}
-let activeBand="all",activeCollection="all",cart=[];
+let activeBand="all",activeCollection="all",activeCategory="all",activePrice="all",cart=[];
+const CATEGORIES={romper:"Rompers",set:"Sets",frock:"Frocks & dresses",winter:"Winter knits"};
+const TYPES={"18229312":"romper","18256027":"romper","23933710":"romper","22746847":"set","24383957":"set","16149966":"set","24265875":"set","23687620":"set","22746966":"set","23924363":"set","23422724":"set","24002613":"frock","24290472":"frock","23930103":"frock","23926928":"frock","21749437":"top"};
+const PRICES={under600:"Under ₹600","600-900":"₹600–900",over900:"Over ₹900"};
+function inCategory(p,c){if(c==="all")return true;if(c==="winter")return p.collections.includes("winter");return TYPES[p.img]===c;}
+function inPrice(p,r){if(r==="all")return true;if(r==="under600")return p.price<600;if(r==="600-900")return p.price>=600&&p.price<=900;return p.price>900;}
 const grid=document.getElementById("products"),heading=document.getElementById("shopHeading"),resultCount=document.getElementById("resultCount");
 function inBand(p,b){if(b==="all")return true;const B=BANDS[b];return p.sizes.some(s=>{const[a,z]=sizeRange(s);return a<B.max&&z>B.min;});}
 function renderProducts(){
- const visible=PRODUCTS.filter(p=>inBand(p,activeBand)&&(activeCollection==="all"||p.collections.includes(activeCollection)));
- const parts=[];if(activeCollection!=="all")parts.push(COLLECTIONS[activeCollection]);if(activeBand!=="all")parts.push(BANDS[activeBand].label);
+ const visible=PRODUCTS.filter(p=>inBand(p,activeBand)&&(activeCollection==="all"||p.collections.includes(activeCollection))&&inCategory(p,activeCategory)&&inPrice(p,activePrice));
+ const parts=[];if(activeCategory!=="all")parts.push(CATEGORIES[activeCategory]);if(activeCollection!=="all")parts.push(COLLECTIONS[activeCollection]);if(activeBand!=="all")parts.push(BANDS[activeBand].label);if(activePrice!=="all")parts.push(PRICES[activePrice]);
  heading.textContent=parts.length?parts.join(" · "):"Shop all";
  resultCount.textContent=visible.length+(visible.length===1?" style":" styles");
- document.getElementById("clearFilter").hidden=!(activeBand!=="all"||activeCollection!=="all");
+ document.getElementById("clearFilter").hidden=!(activeBand!=="all"||activeCollection!=="all"||activeCategory!=="all"||activePrice!=="all");
  grid.innerHTML="";
- if(!visible.length){grid.innerHTML='<p class="empty-grid">No styles in this age and collection. Clear filters to see all styles.</p>';return;}
+ if(!visible.length){grid.innerHTML='<p class="empty-grid">No styles match these filters. Clear filters to see all styles.</p>';return;}
  visible.forEach(p=>{
-  const card=document.createElement("article");card.className="card";
+  const card=document.createElement("article");card.className="card";card.dataset.code=p.code;
   card.innerHTML='<div class="ph"><img src="'+IMGS[p.img]+'" alt="'+p.name+'" loading="lazy"></div><div class="code">'+p.code+'</div><h3>'+p.name+'</h3><div class="meta">'+p.fabric+'</div><div class="src"><a href="'+p.url+'" target="_blank" rel="noopener">FirstCry listing</a></div><div class="price">₹'+p.price.toLocaleString("en-IN")+'<span class="sample">SAMPLE</span></div><div class="sizes" role="group" aria-label="Select size for '+p.name+'">'+p.sizes.map(s=>'<button type="button" aria-pressed="false" data-size="'+s+'">'+s+'</button>').join("")+'</div><p class="size-error" role="alert">Select a size first.</p><button type="button" class="add">Add to bag</button>';
   const btns=card.querySelectorAll(".sizes button"),err=card.querySelector(".size-error");
   btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");err.classList.remove("show");}));
@@ -458,7 +545,20 @@ function setCollection(collection){
  document.getElementById("shop").scrollIntoView();
 }
 document.querySelectorAll("[data-collection-link]").forEach(b=>b.addEventListener("click",()=>setCollection(b.dataset.collectionLink)));
-document.getElementById("clearFilter").addEventListener("click",()=>{activeCollection="all";setBand("all",false);});
+function setCategory(category,scroll){
+ activeCategory=(activeCategory===category)?"all":category;
+ document.querySelectorAll(".cat-tile").forEach(b=>b.setAttribute("aria-pressed",b.dataset.category===activeCategory?"true":"false"));
+ renderProducts();
+ if(scroll)document.getElementById("shop").scrollIntoView();
+}
+function setPrice(range){
+ activePrice=range;
+ document.querySelectorAll(".price-btn").forEach(b=>b.setAttribute("aria-pressed",b.dataset.price===range?"true":"false"));
+ renderProducts();
+}
+document.querySelectorAll(".cat-tile").forEach(b=>b.addEventListener("click",()=>setCategory(b.dataset.category,true)));
+document.querySelectorAll(".price-btn").forEach(b=>b.addEventListener("click",()=>setPrice(b.dataset.price)));
+document.getElementById("clearFilter").addEventListener("click",()=>{activeCollection="all";activeCategory="all";document.querySelectorAll(".cat-tile").forEach(b=>b.setAttribute("aria-pressed","false"));setPrice("all");setBand("all",false);});
 document.querySelectorAll(".age-btn").forEach(b=>b.addEventListener("click",()=>setBand(b.dataset.band,true)));
 document.querySelectorAll(".tile").forEach(t=>t.addEventListener("click",()=>setBand(t.dataset.band,true)));
 const menuBtn=document.getElementById("menuBtn"),mobileMenu=document.getElementById("mobileMenu");
@@ -466,7 +566,7 @@ menuBtn.addEventListener("click",()=>{const o=mobileMenu.classList.toggle("open"
 mobileMenu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{mobileMenu.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");}));
 const drawer=document.getElementById("drawer"),scrim=document.getElementById("scrim"),itemsEl=document.getElementById("items"),countEl=document.getElementById("count"),totalEl=document.getElementById("total");
 function renderCart(){
- countEl.textContent=cart.reduce((a,x)=>a+x.qty,0);
+ countEl.textContent=cart.reduce((a,x)=>a+x.qty,0);const cb=document.getElementById("countBottom");if(cb)cb.textContent=countEl.textContent;
  totalEl.textContent="₹"+cart.reduce((a,x)=>a+x.qty*x.price,0).toLocaleString("en-IN");
  if(!cart.length){itemsEl.innerHTML='<p class="empty-bag">Your bag is empty.</p>';return;}
  itemsEl.innerHTML=cart.map((x,i)=>'<div class="item"><div class="thumb"><img src="'+x.img+'" alt=""></div><div><b>'+x.name+'</b><small>'+x.code+' · Size '+x.size+' · ₹'+x.price.toLocaleString("en-IN")+' SAMPLE</small><span class="qty"><button type="button" data-chg="'+i+':-1" aria-label="Decrease quantity">−</button>'+x.qty+'<button type="button" data-chg="'+i+':1" aria-label="Increase quantity">+</button></span></div></div>').join("");
@@ -477,16 +577,37 @@ function openCart(){lastFocus=document.activeElement;drawer.classList.add("open"
 function closeCart(){drawer.classList.remove("open");scrim.classList.remove("on");if(lastFocus)lastFocus.focus();}
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(drawer.classList.contains("open"))closeCart();if(mobileMenu.classList.contains("open")){mobileMenu.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.focus();}});
 document.getElementById("bagBtn").addEventListener("click",openCart);
+const bb=document.getElementById("bagBtnBottom");if(bb)bb.addEventListener("click",openCart);
+/* Bottom bar reveals after the hero so it never covers the house door */
+(function(){var bar=document.querySelector(".bottom-bar");if(!bar)return;function onScroll(){bar.classList.toggle("show",window.scrollY>window.innerHeight*0.55);}window.addEventListener("scroll",onScroll,{passive:true});onScroll();})();
 document.getElementById("closeCart").addEventListener("click",closeCart);
 scrim.addEventListener("click",closeCart);
 document.getElementById("checkoutBtn").addEventListener("click",()=>alert("SAMPLE checkout. No payment is taken in this preview."));
-renderProducts();renderCart();
+const PICKED=["18256027","24002613","23924363","16149966","23926928","22746966"];
+function renderPicked(){
+ const rail=document.getElementById("pickedRail");if(!rail)return;
+ rail.innerHTML="";
+ PICKED.forEach(code=>{
+  const p=PRODUCTS.find(x=>x.img===code);if(!p)return;
+  const b=document.createElement("button");b.type="button";b.className="picked-card";b.dataset.picked=p.code;
+  b.setAttribute("aria-label","Find "+p.name+" in the shop");
+  b.innerHTML='<span class="ph"><img src="'+IMGS[p.img]+'" alt="'+p.name+'" loading="lazy"></span><span class="picked-name">'+p.name+'</span><span class="picked-price">₹'+p.price.toLocaleString("en-IN")+'<span class="sample"> SAMPLE</span></span><span class="picked-sizes">'+p.sizes.join(" · ")+'</span>';
+  b.addEventListener("click",()=>{
+   activeCollection="all";activeCategory="all";
+   document.querySelectorAll(".cat-tile").forEach(x=>x.setAttribute("aria-pressed","false"));
+   setPrice("all");setBand("all",false);
+   const card=grid.querySelector('.card[data-code="'+p.code+'"]');
+   if(card){card.scrollIntoView({block:"center"});card.classList.add("highlight");setTimeout(()=>card.classList.remove("highlight"),2400);}
+  });
+  rail.appendChild(b);
+ });
+}
+renderProducts();renderCart();renderPicked();
 </script><style>
 /* Prototype: liquid distortion overlay */
 .card .ph{position:relative}
 .liquid-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;pointer-events:none;transition:opacity .25s ease}
 .liquid-canvas.on{opacity:1}
-.proto-chip{position:fixed;left:12px;bottom:12px;z-index:80;background:var(--pine);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;padding:8px 12px;border-radius:2px}
 </style>
 
 <script>
@@ -659,7 +780,6 @@ grid.addEventListener("pointerup",function(e){
     if(ph){var st=states.get(ph);if(st)setTimeout(function(){st.target=0;},350);}
   }
 },{passive:true});
-setTimeout(function(){var c=document.getElementById("protoChip");if(c)c.style.display="none";},6000);
 })();
 </script>
 </body></html>
