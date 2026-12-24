@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Toffyhouse — Newborn to 3 years</title>
+<title>Toffyhouse — The house where they grow up</title>
 <meta name="description" content="Toffyhouse infantwear and kidswear, newborn to 3 years. Shop by age.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FDFDFC;--ink:#1C1C1A;--pine:#1F4D3A;--line:#DDDCD6;--muted:#5C5C57;--pad:20px;--max:1320px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -145,6 +145,128 @@ footer .brand{font-size:24px;font-weight:800;letter-spacing:-.02em}footer .brand
  .sizes{grid-template-columns:repeat(2,1fr);min-height:144px}
  .card h3{min-height:4.35em}
 }
+
+/* ===== V11 HOUSE HERO PROTOTYPE (preview only) ===== */
+:root{--rose:#8E3B4F;--blush:#E9D2C9;--beige:#EFE5D6;--wall:#F4EBDC;--glow:#FFD9A0}
+.hero{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#FBF7EF 0%,var(--bg) 100%)}
+.house-hero{padding-top:18px;padding-bottom:22px}
+.house-copy{text-align:left}
+.house-eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+.house-copy h1{font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:34px;line-height:1.08;letter-spacing:.01em;margin-top:8px;max-width:14ch}
+.house-copy h1 em{font-style:normal;color:var(--rose)}
+.house-copy p{margin-top:10px;color:var(--muted);font-size:15px;max-width:46ch}
+.house-hint{margin-top:10px;font-size:13px;font-weight:600;color:var(--pine)}
+/* Facade */
+.facade{position:relative;margin-top:18px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.roof{position:relative;height:54px;margin:0 -6px;z-index:3}
+.roof:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#2A5C46,var(--pine));
+ clip-path:polygon(50% 0,100% 100%,97.5% 100%,50% 12%,2.5% 100%,0 100%)}
+.roof:after{content:"";position:absolute;left:50%;top:16px;width:34px;height:34px;transform:translateX(-50%);
+ border-radius:50%;background:radial-gradient(circle at 50% 42%,#FFE9C4 0%,var(--glow) 55%,#E8B877 100%);
+ border:4px solid var(--pine);box-shadow:0 0 22px 4px rgba(255,201,130,.55);animation:atticGlow 5.5s ease-in-out infinite}
+.chimney{position:absolute;right:12%;top:-16px;width:26px;height:44px;background:#C9B79C;border:1px solid #B39F7E;z-index:2}
+.chimney:after{content:"";position:absolute;left:-4px;right:-4px;top:-7px;height:7px;background:var(--pine)}
+.smoke{position:absolute;right:calc(12% + 6px);top:-34px;width:14px;height:14px;border-radius:50%;
+ background:rgba(190,185,175,.55);filter:blur(3px);animation:smokeRise 6s ease-in-out infinite;z-index:1}
+.smoke.s2{animation-delay:3s;width:10px;height:10px}
+@keyframes smokeRise{0%{transform:translate(0,6px) scale(.7);opacity:0}35%{opacity:.8}100%{transform:translate(-16px,-30px) scale(1.7);opacity:0}}
+@keyframes atticGlow{0%,100%{box-shadow:0 0 16px 2px rgba(255,201,130,.45)}50%{box-shadow:0 0 28px 7px rgba(255,201,130,.7)}}
+.wall{position:relative;border:1px solid #D8C9AE;border-top:0;padding:18px 14px 0;
+ background:repeating-linear-gradient(90deg,var(--wall) 0 34px,#F0E4CF 34px 36px);
+ box-shadow:inset 0 0 0 6px rgba(255,255,255,.35),0 18px 34px -22px rgba(60,45,25,.45)}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;position:relative;z-index:2}
+.room{display:block;text-align:center;padding:0;border-radius:2px}
+.room:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.win{position:relative;display:block;aspect-ratio:4/4.6;overflow:hidden;background:#2B2118;
+ border:5px solid #FFFDF8;}
+.win{border:5px solid #FFFDF8;outline:1px solid #C9B79C;border-radius:64px 64px 2px 2px;
+ box-shadow:0 10px 22px -12px rgba(60,45,25,.55),inset 0 0 0 1px rgba(0,0,0,.08)}
+.win img{position:absolute;inset:-4% -6%;width:112%;height:108%;object-fit:cover;
+ transform:translateX(calc(var(--px,0)*var(--depth,8px)));will-change:transform}
+.win .warm{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;
+ background:radial-gradient(120% 90% at 50% 30%,rgba(255,205,140,.95),rgba(160,90,40,.25) 70%);
+ animation:warmBreath 7s ease-in-out infinite}
+.room:nth-child(2) .warm{animation-delay:1.8s}.room:nth-child(3) .warm{animation-delay:3.4s}.room:nth-child(4) .warm{animation-delay:5s}
+@keyframes warmBreath{0%,100%{opacity:.55}50%{opacity:.95}}
+.win .mullion-v,.win .mullion-h{position:absolute;background:rgba(255,253,248,.92);pointer-events:none;z-index:3}
+.win .mullion-v{left:50%;top:0;bottom:0;width:4px;transform:translateX(-50%)}
+.win .mullion-h{left:0;right:0;top:38%;height:4px}
+.win .curtain{position:absolute;top:0;bottom:0;width:26%;z-index:2;pointer-events:none;
+ background:linear-gradient(90deg,rgba(255,250,240,.88),rgba(243,225,210,.45) 70%,rgba(243,225,210,0));
+ transform-origin:top center;animation:curtainSway 8s ease-in-out infinite}
+.win .curtain.r{right:0;left:auto;transform:scaleX(-1);animation-delay:2.6s}
+.win .curtain.l{left:0}
+@keyframes curtainSway{0%,100%{transform:rotate(0deg) translateX(0)}50%{transform:rotate(1.6deg) translateX(2px)}}
+.win .curtain.r{animation-name:curtainSwayR}
+@keyframes curtainSwayR{0%,100%{transform:scaleX(-1) rotate(0deg)}50%{transform:scaleX(-1) rotate(1.6deg) translateX(2px)}}
+.sill{display:block;height:7px;margin:0 -4px;background:#FFFDF8;border:1px solid #C9B79C;border-top:0;
+ box-shadow:0 4px 8px -4px rgba(60,45,25,.5)}
+.room-name{display:block;font-family:"Marcellus",Georgia,serif;font-size:17px;margin-top:9px;color:var(--ink)}
+.room-age{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);margin-top:2px}
+.room[aria-pressed="true"] .win{outline:2px solid var(--rose);box-shadow:0 0 0 3px rgba(142,59,79,.25),0 12px 24px -12px rgba(60,45,25,.6)}
+.room[aria-pressed="true"] .room-age{color:var(--pine)}
+.room:hover .win,.room:focus-visible .win{box-shadow:0 14px 28px -12px rgba(60,45,25,.65)}
+/* Door = shop all */
+.door-row{display:flex;justify-content:center;margin-top:16px;position:relative;z-index:2}
+.door{position:relative;width:118px;padding:16px 10px 13px;text-align:center;color:#FFF7E8;
+ background:linear-gradient(180deg,#27573F,var(--pine));border:4px solid #FFFDF8;outline:1px solid #C9B79C;
+ border-radius:58px 58px 2px 2px;box-shadow:0 12px 24px -14px rgba(30,60,45,.8)}
+.door:before{content:"";position:absolute;left:50%;top:12px;width:30px;height:30px;transform:translateX(-50%);
+ border-radius:50%;background:radial-gradient(circle at 50% 42%,#FFE9C4,var(--glow) 60%,#E8B877);
+ border:3px solid rgba(255,253,248,.9);box-shadow:0 0 16px 3px rgba(255,201,130,.55)}
+.door b{display:block;font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:17px;margin-top:38px}
+.door span{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-top:3px}
+.door:after{content:"";position:absolute;right:14px;top:58%;width:7px;height:7px;border-radius:50%;background:#E8C98A}
+.door[aria-pressed="true"]{outline:2px solid var(--rose);box-shadow:0 0 0 3px rgba(142,59,79,.3),0 12px 24px -14px rgba(30,60,45,.8)}
+.steps{height:10px;margin:0 -14px;background:linear-gradient(180deg,#D9CBB2,#C4B191);border-top:1px solid #B39F7E}
+.ground{height:14px;background:linear-gradient(180deg,#DCE4D2,#C9D4BC);border:1px solid #B9C6A6;border-top:0}
+.house-age-row{margin-top:16px}
+@media(min-width:760px){
+ .house-hero{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;padding-top:44px;padding-bottom:40px;align-items:center}
+ .house-copy{grid-column:1/5}.house-copy h1{font-size:52px}
+ .facade{grid-column:5/13;margin-top:0}
+ .rooms{grid-template-columns:repeat(4,1fr);gap:18px}
+ .roof{height:76px}.roof:after{width:44px;height:44px;top:20px}
+ .wall{padding:26px 26px 0}.door{width:132px}
+ .house-age-row{grid-column:1/5;margin-top:26px}
+}
+@media(prefers-reduced-motion:reduce){
+ .win .curtain,.win .warm,.roof:after,.smoke{animation:none!important}
+ .win img{transform:none!important}
+}
+
+
+/* House mobile compact: whole facade in first screen */
+.chimney{z-index:1}
+@media(max-width:759px){
+ .house-hero{display:flex;flex-direction:column;padding-top:14px;padding-bottom:18px}
+ .house-copy{display:contents}
+ .house-eyebrow{order:1;font-size:11px}
+ .house-copy h1{order:2;font-size:31px;margin-top:6px;max-width:none}
+ .house-copy p{order:3;margin-top:7px;font-size:14px}
+ .house-hint{display:none}
+ .facade{order:4;margin-top:14px}
+ .house-age-row{order:5;margin-top:14px}
+ .roof{height:38px}.roof:after{width:26px;height:26px;top:11px;border-width:3px}
+ .chimney{right:16%;top:-8px;width:20px;height:36px}
+ .smoke{right:calc(16% + 4px);top:-26px}
+ .wall{padding:12px 10px 0}
+ .rooms{gap:10px 10px}
+ .win{aspect-ratio:4/3.65;border-width:4px;border-radius:48px 48px 2px 2px}
+ .room-name{font-size:15px;margin-top:6px}
+ .room-age{font-size:11px}
+ .door-row{margin-top:10px}
+ .door{width:104px;padding:10px 8px 9px;border-radius:44px 44px 2px 2px}
+ .door:before{width:22px;height:22px;top:8px}
+ .door b{font-size:15px;margin-top:26px}
+}
+
+.facade img{pointer-events:none;-webkit-user-drag:none}
+
+.house-copy .house-eyebrow{order:1}
+.chimney{right:25%;top:0;height:52px}
+.smoke{right:calc(25% + 7px)}
+@media(max-width:759px){.chimney{right:27%;top:-4px;height:38px}.smoke{right:calc(27% + 4px)}}
 </style></head>
 <body>
 <a class="skip" href="#shop">Skip to shop</a>
@@ -157,15 +279,43 @@ footer .brand{font-size:24px;font-weight:800;letter-spacing:-.02em}footer .brand
 <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile"><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#fabric">Fabric</a><a href="#size-guide">Size guide</a><a href="#gifting">Gifting</a><a href="#contact">Contact</a></nav>
 </header>
 
-<div class="hero"><div class="wrap hero-in">
- <div class="hero-copy"><h1>Newborn to 3 years.</h1><p>Infantwear and kidswear, sized by age. Select an age to filter the shop.</p></div>
- <div class="hero-photo"><img data-img="hero" alt="Baby wearing Toffyhouse sea green romper" fetchpriority="high"></div>
- <div class="age-row" role="group" aria-label="Shop by age">
+<div class="hero"><div class="wrap house-hero">
+ <div class="house-copy">
+  <p class="house-eyebrow">Toffyhouse · Newborn to 3 years</p>
+  <h1>The house where they <em>grow up.</em></h1>
+  <p>Every age has its room. Tap a lit window to shop that age, or come through the front door for everything.</p>
+  <p class="house-hint">Drag the house gently to look around.</p>
+  <div class="age-row house-age-row" role="group" aria-label="Shop by age">
   <button class="age-btn" data-band="all" aria-pressed="true">All</button>
   <button class="age-btn" data-band="0-6" aria-pressed="false">0–6M</button>
   <button class="age-btn" data-band="6-12" aria-pressed="false">6–12M</button>
   <button class="age-btn" data-band="12-24" aria-pressed="false">12–24M</button>
   <button class="age-btn" data-band="2-3" aria-pressed="false">2–3Y</button>
+  </div>
+ </div>
+ <div class="facade" id="facade" aria-label="The Toffyhouse: choose a room by age">
+  <div class="smoke" aria-hidden="true"></div><div class="smoke s2" aria-hidden="true"></div>
+  <div class="chimney" aria-hidden="true"></div>
+  <div class="roof" aria-hidden="true"></div>
+  <div class="wall">
+   <div class="rooms">
+   <button type="button" class="room" data-band="0-6" aria-pressed="false" aria-label="Shop The Nursery, 0–6 months">
+    <span class="win" style="--depth:7px"><img data-img="18256027" alt="Baby wearing Toffyhouse sea green romper" loading="eager"><span class="warm"></span><span class="curtain l"></span><span class="curtain r"></span><span class="mullion-v"></span><span class="mullion-h"></span></span>
+    <span class="sill"></span><span class="room-name">The Nursery</span><span class="room-age">0–6 months</span></button>
+   <button type="button" class="room" data-band="6-12" aria-pressed="false" aria-label="Shop The Playroom, 6–12 months">
+    <span class="win" style="--depth:10px"><img data-img="24002613" alt="Child wearing Toffyhouse tartan frock" loading="eager"><span class="warm"></span><span class="curtain l"></span><span class="curtain r"></span><span class="mullion-v"></span><span class="mullion-h"></span></span>
+    <span class="sill"></span><span class="room-name">The Playroom</span><span class="room-age">6–12 months</span></button>
+   <button type="button" class="room" data-band="12-24" aria-pressed="false" aria-label="Shop First Steps, 12–24 months">
+    <span class="win" style="--depth:10px"><img data-img="16149966" alt="Child wearing Toffyhouse striped jacket and skirt set" loading="eager"><span class="warm"></span><span class="curtain l"></span><span class="curtain r"></span><span class="mullion-v"></span><span class="mullion-h"></span></span>
+    <span class="sill"></span><span class="room-name">First Steps</span><span class="room-age">12–24 months</span></button>
+   <button type="button" class="room" data-band="2-3" aria-pressed="false" aria-label="Shop The Party Room, 2–3 years">
+    <span class="win" style="--depth:7px"><img data-img="23930103" alt="Child wearing Toffyhouse fleece floral frock" loading="eager"><span class="warm"></span><span class="curtain l"></span><span class="curtain r"></span><span class="mullion-v"></span><span class="mullion-h"></span></span>
+    <span class="sill"></span><span class="room-name">The Party Room</span><span class="room-age">2–3 years</span></button>
+   </div>
+   <div class="door-row"><button type="button" class="door" data-band="all" aria-pressed="true" aria-label="Shop all ages"><b>Come in</b><span>Shop all</span></button></div>
+   <div class="steps" aria-hidden="true"></div>
+  </div>
+  <div class="ground" aria-hidden="true"></div>
  </div>
 </div></div>
 <div class="trust"><div class="wrap trust-in">
@@ -345,6 +495,54 @@ renderProducts();renderCart();
 .proto-chip{position:fixed;left:12px;bottom:12px;z-index:80;background:var(--pine);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;padding:8px 12px;border-radius:2px}
 </style>
 
+<script>
+(function(){
+ "use strict";
+ var rooms=[].slice.call(document.querySelectorAll(".room,.door"));
+ function sync(band){rooms.forEach(function(r){r.setAttribute("aria-pressed",r.dataset.band===band?"true":"false");});}
+ var facade=document.getElementById("facade");
+ var dragged=false;
+ rooms.forEach(function(r){
+   r.addEventListener("click",function(){
+     if(dragged){dragged=false;return;}
+     sync(r.dataset.band);
+     if(typeof setBand==="function")setBand(r.dataset.band,true);
+   });
+ });
+ document.querySelectorAll(".age-btn,.tile").forEach(function(b){
+   b.addEventListener("click",function(){sync(b.dataset.band);});
+ });
+ var clear=document.getElementById("clearFilter");
+ if(clear)clear.addEventListener("click",function(){sync("all");});
+ /* Parallax look-around: drag horizontally or hover; vertical scroll untouched */
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!facade)return;
+ var target=0,current=0,raf=null,startX=null,startTarget=0;
+ function loop(){
+   current+=(target-current)*0.08;
+   facade.style.setProperty("--px",current.toFixed(3));
+   if(Math.abs(target-current)>0.001){raf=requestAnimationFrame(loop);}
+   else{raf=null;}
+ }
+ function kick(){if(!raf)raf=requestAnimationFrame(loop);}
+ facade.addEventListener("pointerdown",function(e){startX=e.clientX;startTarget=target;dragged=false;});
+ facade.addEventListener("pointermove",function(e){
+   if(startX!==null){
+     var dx=e.clientX-startX;
+     if(Math.abs(dx)>8)dragged=true;
+     target=Math.max(-1,Math.min(1,startTarget+dx/160));
+     kick();
+   }else if(e.pointerType==="mouse"){
+     var r=facade.getBoundingClientRect();
+     target=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-0.5)*1.4));
+     kick();
+   }
+ });
+ function end(){startX=null;setTimeout(function(){dragged=false;},50);}
+ facade.addEventListener("pointerup",end);
+ facade.addEventListener("pointercancel",end);
+ facade.addEventListener("pointerleave",function(){if(startX===null){target=0;kick();}});
+})();
+</script>
 <script>
 (function(){
 "use strict";
