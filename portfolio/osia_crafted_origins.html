@@ -65,6 +65,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
  .mobilebar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--terra);color:#fff;text-align:center;text-decoration:none;padding:16px 16px calc(16px + env(safe-area-inset-bottom));font-weight:700;transform:translateY(110%);transition:transform .25s}
  .mobilebar.show{display:block;transform:none}
 }
+.igcorner{position:fixed;right:18px;bottom:18px;z-index:7;width:46px;height:46px;border:1.5px solid var(--terra);border-radius:50%;background:rgba(247,240,230,.94);color:var(--terra-dark);display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 16px rgba(28,23,19,.14)}
+.igcorner svg{width:23px;height:23px}
+.igcorner:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+@media(max-width:760px){.igcorner{right:14px;bottom:calc(82px + env(safe-area-inset-bottom));width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.mobilebar{transition:none}}
 </style></head><body>
 <header><div class="wrap"><div class="logo">OSI<b>A</b><small>CRAFTED ORIGINS</small></div><a class="order" href="https://wa.me/919625692578?text=Hi%20Osia%2C%20I%20want%20to%20order%20chai%20masala%20%E2%82%B9199%20for%2050g.%20Delivery%20extra%20understood.">Order on WhatsApp</a></div></header>
@@ -113,6 +117,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <p>₹199 for 50g · Delivery extra</p><a class="order" href="https://wa.me/919625692578?text=Hi%20Osia%2C%20I%20want%20to%20order%20chai%20masala%20%E2%82%B9199%20for%2050g.%20Delivery%20extra%20understood.">Order on WhatsApp · 9625692578</a></div></section>
 </main>
 <footer><div class="wrap"><span>OSIA Crafted Origins · Kolkata</span><a href="https://www.instagram.com/osiacraftedorigins/">@osiacraftedorigins</a><span>FSSAI [TO CONFIRM]</span></div></footer>
+<a class="igcorner" href="https://www.instagram.com/osiacraftedorigins/" target="_blank" rel="noopener" aria-label="Osia Crafted Origins on Instagram" title="@osiacraftedorigins on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg></a>
 <a class="mobilebar" id="mobilebar" href="https://wa.me/919625692578?text=Hi%20Osia%2C%20I%20want%20to%20order%20chai%20masala%20%E2%82%B9199%20for%2050g.%20Delivery%20extra%20understood.">Order on WhatsApp</a>
 <script>
 (function(){
